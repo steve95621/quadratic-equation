@@ -1,0 +1,1258 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>一元二次方程式解題大補帖</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<style>
+/* Layout: graph-paper desk. Sticky tab bar; each lesson = stage card (animation + controls) beside a tutor column; stacks to one column on phones. */
+:root{
+  --bg:#eef3fa; --grid:#dfe7f3; --card:#ffffff; --card2:#f5f8fd; --ink:#17203a; --muted:#56627f; --line:#d5ddeb;
+  --blue:#3a78ee; --yellow:#f6b423; --red:#ea4a4a; --green:#0f9f76; --violet:#6d4fd8;
+  --on-blue:#ffffff; --on-yellow:#3a2900; --on-red:#ffffff;
+  --navy:#1c2a56; --on-navy:#ffffff;
+  --tint-b:#e3edff; --tint-y:#fff3d1; --tint-r:#ffe3e3; --tint-g:#dcf6ec; --tint-v:#ece7ff;
+  --shadow:0 1px 0 rgba(23,32,58,.05), 0 10px 28px -16px rgba(23,32,58,.28);
+  --f-display:'Fredoka','Noto Sans TC',system-ui,sans-serif;
+  --f-body:'Noto Sans TC',system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
+  --f-math:'STIX Two Text','Cambria Math','Times New Roman',serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d1323; --grid:#172036; --card:#141c30; --card2:#19233b; --ink:#e8edf9; --muted:#9aa6c6; --line:#29355180;
+  --blue:#5a91f6; --yellow:#f7c548; --red:#f26464; --green:#2cc392; --violet:#9d86ff;
+  --on-blue:#ffffff; --on-yellow:#2a1e00; --on-red:#ffffff;
+  --navy:#f7c548; --on-navy:#1b1500;
+  --tint-b:#1c2c52; --tint-y:#3a2f12; --tint-r:#3d1d24; --tint-g:#123a31; --tint-v:#272052;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 12px 30px -16px rgba(0,0,0,.6);
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0d1323; --grid:#172036; --card:#141c30; --card2:#19233b; --ink:#e8edf9; --muted:#9aa6c6; --line:#29355180;
+  --blue:#5a91f6; --yellow:#f7c548; --red:#f26464; --green:#2cc392; --violet:#9d86ff;
+  --on-blue:#ffffff; --on-yellow:#2a1e00; --on-red:#ffffff;
+  --navy:#f7c548; --on-navy:#1b1500;
+  --tint-b:#1c2c52; --tint-y:#3a2f12; --tint-r:#3d1d24; --tint-g:#123a31; --tint-v:#272052;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 12px 30px -16px rgba(0,0,0,.6);
+  color-scheme:dark }
+
+html{ -webkit-text-size-adjust:100% }
+[hidden]{ display:none !important }
+*,*::before,*::after{ box-sizing:border-box }
+h1,h2,h3,h4,p,ol,ul{ margin:0; padding:0 }
+ol,ul{ list-style:none }
+button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer }
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.65;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--bg) }
+.page{ max-width:1240px; margin:0 auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:20px 48px }
+h1,h2,h3,h4{ text-wrap:balance; font-family:var(--f-display) }
+i.v, .mi i, .m i, .eq i, .bmath i, .lab i, .bubble i { font-family:var(--f-math); font-style:italic }
+.m,.mi{ font-family:var(--f-math); white-space:nowrap }
+sup{ font-size:.62em; vertical-align:.7em; line-height:0 }
+:focus-visible{ outline:3px solid var(--blue); outline-offset:2px; border-radius:8px }
+
+/* ---------- header ---------- */
+.hero{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-block:8px 18px }
+.brand{ display:flex; align-items:center; gap:16px; min-width:0 }
+.logo{ width:58px; height:58px; flex:none; filter:drop-shadow(0 6px 10px rgba(58,120,238,.25)) }
+.eyebrow{ font-size:12.5px; letter-spacing:.08em; color:var(--muted); font-weight:700 }
+.hero h1{ font-size:clamp(24px,3.6vw,38px); font-weight:900; line-height:1.15; font-family:var(--f-body); letter-spacing:.01em }
+.hero .sub{ color:var(--muted); font-size:15px; margin-top:2px }
+.hero .sub b{ color:var(--ink) }
+.mode{ display:inline-flex; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px; box-shadow:var(--shadow) }
+.mode button{ padding:6px 14px; border-radius:999px; font-size:14px; font-weight:700; color:var(--muted) }
+.mode button[aria-pressed="true"]{ background:var(--navy); color:var(--on-navy) }
+
+/* ---------- tabs ---------- */
+.tabs-wrap{ position:sticky; top:env(safe-area-inset-top,0px); z-index:20; padding-block:8px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px) }
+.tabs{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px }
+.tab{ position:relative; display:flex; flex-direction:column; gap:1px; padding:10px 14px 11px; border-radius:16px; background:var(--card); border:2px solid var(--line); text-decoration:none; color:var(--ink); transition:transform .2s, border-color .2s, background .2s; min-width:0 }
+.tab:hover{ transform:translateY(-2px) }
+.tab .tab-k{ font-family:var(--f-display); font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.06em }
+.tab b{ font-size:17px; font-weight:900; line-height:1.3 }
+.tab small{ font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.tab .star{ position:absolute; top:8px; right:10px; font-size:11px; font-weight:800; background:var(--red); color:var(--on-red); padding:1px 8px; border-radius:999px }
+.tab[aria-selected="true"]{ border-color:var(--c,var(--blue)); background:var(--tint,var(--tint-b)) }
+.tab[data-tab="factor"]{ --c:var(--green); --tint:var(--tint-g) }
+.tab[data-tab="sqrt"]{ --c:var(--violet); --tint:var(--tint-v) }
+.tab[data-tab="complete"]{ --c:var(--blue); --tint:var(--tint-b) }
+.tab[data-tab="formula"]{ --c:var(--red); --tint:var(--tint-r) }
+@media (max-width:760px){ .tabs{ grid-template-columns:repeat(2,minmax(0,1fr)) } .tab small{ display:none } .tab b{ font-size:15px } }
+
+/* ---------- lesson layout ---------- */
+.lesson{ padding-top:18px }
+.lesson-head{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px 24px; margin-bottom:16px }
+.lesson-head h2{ font-family:var(--f-body); font-weight:900; font-size:clamp(22px,2.8vw,30px); line-height:1.25 }
+.lesson-head .lede{ color:var(--muted); max-width:62ch }
+.ex{ display:inline-flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:8px 14px; box-shadow:var(--shadow); font-weight:700; font-size:14px; color:var(--muted) }
+.ex .m{ font-size:22px; color:var(--ink); font-weight:400 }
+.lesson-grid{ display:grid; grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); gap:18px; align-items:start }
+@media (max-width:980px){ .lesson-grid{ grid-template-columns:minmax(0,1fr) } }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow) }
+.stage-card{ padding:16px; display:flex; flex-direction:column; gap:12px; min-width:0 }
+.stage-top{ display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.stage-top h3{ font-family:var(--f-body); font-weight:900; font-size:19px }
+.pill{ font-family:var(--f-display); font-weight:600; font-size:13px; background:var(--navy); color:var(--on-navy); padding:3px 12px; border-radius:999px; font-variant-numeric:tabular-nums }
+.stage{ position:relative; background:var(--card2); border-radius:16px; border:1px dashed var(--line); overflow:hidden;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:22px 22px }
+.stage-svg{ width:100%; height:auto; display:block }
+.foot{ font-size:12.5px; color:var(--muted); margin-top:-4px }
+
+/* equation strip */
+.eq-strip{ min-height:74px; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:12px 14px; background:var(--card2); border-radius:14px; overflow-x:auto }
+.eqrow{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 14px; animation:rise .45s ease both }
+.eq{ font-family:var(--f-math); font-size:clamp(20px,2.6vw,27px); display:flex; align-items:center; flex-wrap:wrap; gap:6px; white-space:nowrap }
+.eqnote{ font-size:13px; color:var(--muted); font-weight:500 }
+.tk{ display:inline-block; padding:0 .32em; border-radius:.35em; line-height:1.35 }
+.tb{ background:var(--tint-b); color:var(--blue); box-shadow:inset 0 0 0 2px var(--blue) }
+.ty{ background:var(--tint-y); color:var(--ink); box-shadow:inset 0 0 0 2px var(--yellow) }
+.tr-c{ background:var(--tint-r); color:var(--red); box-shadow:inset 0 0 0 2px var(--red) }
+.tg{ background:var(--tint-g); color:var(--green); box-shadow:inset 0 0 0 2px var(--green) }
+.tq{ background:var(--tint-r); color:var(--red); box-shadow:inset 0 0 0 2px var(--red); animation:blink 1s ease-in-out infinite }
+.op{ color:var(--muted) }
+.num{ font-weight:600 }
+.arrow{ color:var(--muted); font-family:var(--f-body); font-size:.62em; display:inline-flex; flex-direction:column; align-items:center; line-height:1.1; padding:0 4px }
+.arrow small{ font-size:.75em }
+.pop{ animation:pop .5s cubic-bezier(.3,1.6,.5,1) both }
+@keyframes rise{ from{ opacity:0; transform:translateY(8px) } to{ opacity:1; transform:none } }
+@keyframes pop{ from{ transform:scale(.6); opacity:0 } to{ transform:none; opacity:1 } }
+@keyframes blink{ 50%{ opacity:.35 } }
+
+/* math helpers */
+.frac{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 .12em; line-height:1.15; font-size:.86em }
+.frac>.fn{ padding:0 .22em .1em; border-bottom:2px solid currentColor }
+.frac>.fd{ padding:.1em .22em 0 }
+.rad{ display:inline-flex; align-items:flex-start; white-space:nowrap }
+.rad .rs{ line-height:1.15 }
+.rad .ri{ border-top:2px solid currentColor; padding:0 .14em; line-height:1.2; margin-top:.1em }
+.bp{ font-size:1.5em; font-weight:300; line-height:1; vertical-align:middle }
+
+/* player */
+.player{ display:flex; flex-direction:column; gap:12px }
+.prog{ position:relative; padding:0 6px }
+.prog-track{ position:absolute; left:20px; right:20px; top:50%; height:6px; margin-top:-3px; background:var(--line); border-radius:3px }
+.prog-fill{ height:100%; width:0; background:var(--blue); border-radius:3px; transition:width .5s ease }
+.prog-dots{ position:relative; display:flex; justify-content:space-between }
+.dot{ width:30px; height:30px; border-radius:50%; background:var(--card); border:2px solid var(--line); font-family:var(--f-display); font-weight:600; font-size:13px; color:var(--muted); transition:all .25s; font-variant-numeric:tabular-nums }
+.dot.done{ background:var(--blue); border-color:var(--blue); color:var(--on-blue) }
+.dot.cur{ background:var(--yellow); border-color:var(--yellow); color:var(--on-yellow); transform:scale(1.18) }
+.ctrls{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center }
+.btn{ display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:12px; font-weight:700; font-size:15px; border:2px solid transparent; transition:transform .15s, background .2s, opacity .2s; cursor:pointer; line-height:1.2 }
+.btn svg{ width:16px; height:16px; display:block; flex:none }
+.btn:hover:not(:disabled){ transform:translateY(-1px) }
+.btn:active:not(:disabled){ transform:translateY(1px) }
+.btn:disabled{ opacity:.4; cursor:default }
+.btn.ghost{ background:var(--card); border-color:var(--line); color:var(--ink) }
+.btn.primary{ background:var(--navy); color:var(--on-navy) }
+.btn.action{ background:var(--yellow); color:var(--on-yellow); box-shadow:0 4px 0 color-mix(in srgb,var(--yellow) 55%,#000); font-size:16px; padding:9px 20px }
+.btn.action:active:not(:disabled){ box-shadow:0 1px 0 color-mix(in srgb,var(--yellow) 55%,#000); transform:translateY(3px) }
+.btn.sm{ padding:6px 12px; font-size:14px }
+
+/* side column */
+.side{ display:flex; flex-direction:column; gap:14px; min-width:0 }
+.guide{ padding:16px; display:flex; flex-direction:column; gap:12px }
+.tutor{ display:flex; align-items:center; gap:10px }
+.avatar{ width:46px; height:46px; flex:none }
+.who b{ display:block; font-weight:900; font-size:15px; line-height:1.2 }
+.who span{ font-size:12px; color:var(--muted) }
+.bubble{ position:relative; background:var(--tint-b); border-radius:16px; padding:12px 14px; font-size:15.5px; line-height:1.75; animation:rise .4s ease both }
+.bubble::before{ content:""; position:absolute; top:-8px; left:18px; border:8px solid transparent; border-top:0; border-bottom-color:var(--tint-b) }
+.bubble b{ color:var(--red) }
+.tip{ background:var(--tint-y); border-radius:14px; padding:10px 12px; font-size:14px; line-height:1.7 }
+.tip b{ display:block; font-size:12px; letter-spacing:.08em; color:var(--muted) }
+.quiz{ border:2px dashed var(--red); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px }
+.quiz .qq{ font-weight:800 }
+.qopts{ display:flex; flex-wrap:wrap; gap:8px }
+.qopt{ font-family:var(--f-math); font-size:17px; padding:5px 14px; border-radius:10px; background:var(--card2); border:2px solid var(--line) }
+.qopt.ok{ background:var(--tint-g); border-color:var(--green); color:var(--green) }
+.qopt.bad{ background:var(--tint-r); border-color:var(--red); color:var(--red) }
+.qfb{ font-size:14px; min-height:1.5em }
+.steps{ padding:14px 16px }
+.steps h4, .lab h4{ font-family:var(--f-body); font-weight:900; font-size:15px; margin-bottom:8px }
+.steps ol{ display:flex; flex-direction:column; gap:4px }
+.steps li button{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:5px 8px; border-radius:10px; font-size:14px; color:var(--muted) }
+.steps li button:hover{ background:var(--card2) }
+.steps li .n{ width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-family:var(--f-display); font-size:12px; font-weight:600; background:var(--card2); border:1px solid var(--line); flex:none }
+.steps li.done .n{ background:var(--blue); color:var(--on-blue); border-color:var(--blue) }
+.steps li.cur button{ background:var(--tint-y); color:var(--ink); font-weight:700 }
+.steps li.cur .n{ background:var(--yellow); color:var(--on-yellow); border-color:var(--yellow) }
+.lab{ padding:14px 16px; display:flex; flex-direction:column; gap:8px }
+.lab label{ display:flex; justify-content:space-between; align-items:baseline; font-size:14px; font-weight:700 }
+.lab output{ font-family:var(--f-display); font-weight:600; font-size:18px; color:var(--blue); font-variant-numeric:tabular-nums }
+.lab input[type=range]{ width:100%; accent-color:var(--blue) }
+.lab-out{ background:var(--card2); border-radius:12px; padding:10px 12px; font-size:14.5px; line-height:1.9 }
+.lab-out .m{ font-size:17px }
+.lab-eq{ font-family:var(--f-math); font-size:24px; text-align:center }
+.chips{ display:flex; flex-wrap:wrap; gap:6px }
+.chip{ font-family:var(--f-math); font-size:16px; padding:4px 12px; border-radius:999px; background:var(--card2); border:2px solid var(--line) }
+.chip.ok{ background:var(--tint-g); border-color:var(--green); color:var(--green) }
+.chip.bad{ background:var(--tint-r); border-color:var(--red); color:var(--red) }
+.subtabs{ display:flex; flex-wrap:wrap; gap:6px }
+.subtab{ padding:6px 14px; border-radius:999px; font-weight:700; font-size:14px; background:var(--card2); border:2px solid var(--line); color:var(--muted) }
+.subtab[aria-pressed="true"]{ background:var(--green); border-color:var(--green); color:#fff }
+.hint-s{ font-size:13px; color:var(--muted) }
+
+/* derivation board */
+.board{ padding:18px; display:flex; flex-direction:column; gap:10px; min-height:340px; overflow-x:auto }
+.bline{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 18px; padding:8px 12px; border-radius:12px; transition:opacity .4s, background .4s }
+.bline.past{ opacity:.5 }
+.bline.now{ background:var(--tint-y); animation:rise .5s ease both }
+.bmath{ font-family:var(--f-math); font-size:clamp(19px,2.4vw,25px); display:flex; align-items:center; flex-wrap:wrap; gap:4px; white-space:nowrap }
+.bnote{ font-size:13.5px; color:var(--muted); font-weight:500 }
+.bline.now .bnote{ color:var(--ink) }
+.hl-r{ color:var(--red); font-weight:600 }
+.hl-d{ background:var(--tint-v); color:var(--violet); padding:0 .2em; border-radius:.3em; box-shadow:inset 0 0 0 2px var(--violet) }
+.hl-c{ color:var(--green); font-weight:600; background:var(--tint-g); padding:0 .15em; border-radius:.25em }
+.final{ display:inline-flex; align-items:center; gap:4px; padding:6px 16px; border-radius:14px; background:var(--tint-y); box-shadow:inset 0 0 0 3px var(--yellow) }
+
+/* SVG */
+.p-blue{ fill:var(--blue) } .p-yellow{ fill:var(--yellow) } .p-red{ fill:var(--red) }
+.p-blue, .p-yellow, .p-red{ stroke:var(--card); stroke-width:2 }
+.svm{ font-family:var(--f-math) }
+.sv-ui{ font-family:var(--f-body) }
+.plabel{ text-anchor:middle; dominant-baseline:central; fill:var(--on-blue); font-family:var(--f-math) }
+.plabel.ink{ fill:var(--on-yellow) }
+.dim{ text-anchor:middle; dominant-baseline:central; fill:var(--ink); font-family:var(--f-math); font-size:20px; font-style:italic }
+.dim.k{ fill:var(--muted); font-style:normal }
+.dim.big{ font-size:22px; fill:var(--green); font-weight:600 }
+.brace{ fill:none; stroke:var(--green); stroke-width:2.5; stroke-linecap:round }
+.bigline{ fill:none; stroke:var(--green); stroke-width:5; stroke-dasharray:14 8 }
+.gaprect{ fill:var(--tint-r); stroke:var(--red); stroke-width:3; stroke-dasharray:9 6; animation:march .8s linear infinite, blink 1.1s ease-in-out infinite }
+.qmark{ text-anchor:middle; dominant-baseline:central; fill:var(--red); font-weight:900 }
+.op-svg{ text-anchor:middle; dominant-baseline:central; fill:var(--muted); font-size:34px; font-family:var(--f-body); font-weight:700 }
+@keyframes march{ to{ stroke-dashoffset:-30 } }
+.tr{ transform-box:view-box; transform-origin:0 0; transition:transform .9s cubic-bezier(.65,0,.35,1), opacity .6s ease }
+.drop{ transform-box:view-box; transform-origin:0 0; transition:transform 1s cubic-bezier(.34,1.45,.55,1), opacity .25s ease }
+.fade{ transition:opacity .5s ease }
+.counter{ transform-box:fill-box; transform-origin:center; transition:transform .9s cubic-bezier(.65,0,.35,1), opacity .5s }
+.instant .tr, .instant .drop, .instant .counter{ transition:none !important }
+.alg-l{ text-anchor:middle; dominant-baseline:central; fill:var(--ink); font-family:var(--f-math) }
+.alg-n{ text-anchor:middle; dominant-baseline:central; fill:var(--muted); font-size:15px; font-family:var(--f-body) }
+.alg-box{ fill:var(--tint-g); stroke:var(--green); stroke-width:3 }
+.alg-i{ opacity:0; transform:translateY(14px); transform-box:fill-box; transition:opacity .5s ease, transform .5s ease }
+#cs-alg.on .alg-i{ opacity:1; transform:none }
+.final-t{ fill:var(--green); font-weight:600 }
+
+/* balance */
+.bal-base, .bal-post{ fill:var(--muted) }
+.bal-beam{ fill:var(--navy) }
+.bal-pivot{ fill:var(--yellow); stroke:var(--navy); stroke-width:3 }
+.bal-str{ stroke:var(--muted); stroke-width:2; fill:none }
+.bal-pan{ fill:var(--line); stroke:var(--muted); stroke-width:2 }
+.bal-card{ fill:var(--card); stroke:var(--violet); stroke-width:3 }
+.bal-card.pm{ fill:var(--tint-y); stroke:var(--yellow) }
+.bal-txt{ text-anchor:middle; dominant-baseline:central; fill:var(--ink); font-size:26px }
+.rootflash{ text-anchor:middle; dominant-baseline:central; fill:var(--violet); font-size:84px; opacity:0; transform-box:fill-box; transform-origin:center }
+.rootflash.go{ animation:rootf 1s ease both }
+@keyframes rootf{ 0%{ opacity:0; transform:scale(.5) } 35%{ opacity:1; transform:scale(1.1) } 100%{ opacity:0; transform:scale(1.5) } }
+.warn{ text-anchor:middle; dominant-baseline:central; fill:var(--red); font-size:20px; font-weight:900 }
+.ok-t{ text-anchor:middle; dominant-baseline:central; fill:var(--green); font-size:20px; font-weight:900 }
+.br-line{ fill:none; stroke:var(--violet); stroke-width:3; stroke-dasharray:200; stroke-dashoffset:200; transition:stroke-dashoffset .8s ease }
+.br-line.on{ stroke-dashoffset:0 }
+.br-card{ fill:var(--card); stroke:var(--violet); stroke-width:3 }
+.br-card.win{ fill:var(--tint-g); stroke:var(--green) }
+.br-card.none{ fill:var(--tint-r); stroke:var(--red) }
+.br-main{ text-anchor:middle; dominant-baseline:central; fill:var(--ink); font-size:25px }
+.br-sub{ text-anchor:middle; dominant-baseline:central; fill:var(--green); font-size:16px }
+
+/* cross */
+.fc-e{ text-anchor:middle; dominant-baseline:central; fill:var(--ink); font-size:32px; font-family:var(--f-math); transition:fill .4s }
+.fc-e.hi{ fill:var(--green); font-weight:600 }
+.fc-h{ text-anchor:middle; dominant-baseline:central; fill:var(--blue); font-size:34px; font-family:var(--f-math); font-style:italic }
+.fc-t{ text-anchor:middle; dominant-baseline:central; fill:var(--red); font-size:34px; font-family:var(--f-math) }
+.draw{ fill:none; stroke:var(--violet); stroke-width:4; stroke-linecap:round; stroke-dasharray:150; stroke-dashoffset:150; transition:stroke-dashoffset .8s ease, opacity .4s }
+.draw.on{ stroke-dashoffset:0 }
+.fc-p{ text-anchor:middle; dominant-baseline:central; fill:var(--ink); font-size:23px; font-family:var(--f-math) }
+.fc-sum{ fill:var(--green); font-weight:600 }
+.fc-rule{ stroke:var(--ink); stroke-width:2 }
+.fc-box{ fill:none; stroke:var(--green); stroke-width:3; stroke-dasharray:10 6 }
+.fc-cand{ font-size:18px; font-family:var(--f-math); fill:var(--muted); dominant-baseline:central }
+.fc-cand.pick{ fill:var(--green); font-weight:600 }
+.fc-candbox{ fill:var(--tint-g); stroke:var(--green); stroke-width:2 }
+.fc-lbl{ font-family:var(--f-body); font-size:14px; fill:var(--muted); text-anchor:middle; font-weight:700 }
+
+/* formula explorer */
+.explorer{ margin-top:18px; padding:18px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:18px }
+@media (max-width:900px){ .explorer{ grid-template-columns:minmax(0,1fr) } }
+.explorer h3{ font-family:var(--f-body); font-weight:900; font-size:20px }
+.presets{ display:flex; flex-wrap:wrap; gap:6px }
+.badge{ display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; font-weight:800; font-size:15px }
+.badge.two{ background:var(--tint-g); color:var(--green); box-shadow:inset 0 0 0 2px var(--green) }
+.badge.one{ background:var(--tint-y); color:var(--ink); box-shadow:inset 0 0 0 2px var(--yellow) }
+.badge.none{ background:var(--tint-r); color:var(--red); box-shadow:inset 0 0 0 2px var(--red) }
+.meter{ position:relative; height:34px; margin:6px 4px 18px }
+.meter .zone{ position:absolute; top:10px; height:14px; border-radius:7px }
+.meter .z-neg{ left:0; width:50%; background:var(--tint-r); box-shadow:inset 0 0 0 2px var(--red) }
+.meter .z-pos{ right:0; width:50%; background:var(--tint-g); box-shadow:inset 0 0 0 2px var(--green) }
+.meter .z0{ position:absolute; left:50%; top:4px; width:4px; height:26px; margin-left:-2px; background:var(--yellow); border-radius:2px }
+.meter .mk{ position:absolute; top:0; width:0; height:0; transition:left .45s cubic-bezier(.3,1.4,.5,1) }
+.meter .mk::before{ content:""; position:absolute; left:-9px; top:-4px; border:9px solid transparent; border-top:12px solid var(--ink) }
+.meter .lb{ position:absolute; top:30px; font-size:12px; color:var(--muted); transform:translateX(-50%); white-space:nowrap }
+.calc{ background:var(--card2); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; overflow-x:auto }
+.calc .row{ font-family:var(--f-math); font-size:19px; display:flex; align-items:center; flex-wrap:wrap; gap:4px; white-space:nowrap }
+.calc .row .lbl{ font-family:var(--f-body); font-size:13px; color:var(--muted); margin-right:8px; font-weight:700 }
+.graph-wrap{ background:var(--card2); border-radius:16px; overflow:hidden }
+.g-grid{ stroke:var(--grid); stroke-width:1 }
+.g-axis{ stroke:var(--muted); stroke-width:1.6 }
+.g-tick{ fill:var(--muted); font-size:10px; font-family:var(--f-body); text-anchor:middle }
+.g-curve{ fill:none; stroke:var(--blue); stroke-width:3.5; stroke-linejoin:round }
+.g-root{ fill:var(--red); stroke:var(--card); stroke-width:3 }
+.g-rlbl{ fill:var(--red); font-size:13px; font-family:var(--f-math); text-anchor:middle; font-weight:600 }
+.g-cap{ fill:var(--muted); font-size:12px; font-family:var(--f-body) }
+
+/* chooser */
+.chooser{ margin-top:34px }
+.chooser h2{ font-family:var(--f-body); font-weight:900; font-size:22px; margin-bottom:12px }
+.choose-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+@media (max-width:820px){ .choose-grid{ grid-template-columns:minmax(0,1fr) } }
+.choose{ padding:16px; display:flex; flex-direction:column; gap:6px }
+.choose .q{ font-weight:900; font-size:16px }
+.choose .m{ font-size:19px }
+.choose a{ align-self:flex-start; margin-top:6px; font-weight:800; font-size:14px; color:var(--blue); text-decoration:none }
+.choose a:hover{ text-decoration:underline }
+.route{ margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-weight:700; font-size:14px; color:var(--muted) }
+.route span.s{ background:var(--card); border:1px solid var(--line); padding:4px 12px; border-radius:999px; color:var(--ink) }
+footer{ margin-top:28px; font-size:12.5px; color:var(--muted); text-align:center }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; transition-delay:0s !important }
+}
+</style>
+
+<div class="page">
+  <header class="hero">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <rect class="p-blue" x="3" y="3" width="38" height="38" rx="4"/>
+        <rect class="p-yellow" x="43" y="3" width="18" height="38" rx="4"/>
+        <rect class="p-yellow" x="3" y="43" width="38" height="18" rx="4"/>
+        <rect class="p-red" x="43" y="43" width="18" height="18" rx="4"/>
+      </svg>
+      <div style="min-width:0">
+        <p class="eyebrow">國中二年級 · 數學 · 一元二次方程式</p>
+        <h1>一元二次方程式解題大補帖</h1>
+        <p class="sub"><b>從幾何到代數的動畫之旅</b>：四種解法，一步一步看懂</p>
+      </div>
+    </div>
+    <div class="mode" role="group" aria-label="說明模式">
+      <button data-mode="student" aria-pressed="true">學生模式</button>
+      <button data-mode="teacher" aria-pressed="false">老師模式</button>
+    </div>
+  </header>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist" aria-label="四種解法">
+      <a class="tab" role="tab" href="#factor" data-tab="factor"><span class="tab-k">解法 1</span><b>因式分解法</b><small>提公因式・乘法公式・十字交乘</small></a>
+      <a class="tab" role="tab" href="#sqrt" data-tab="sqrt"><span class="tab-k">解法 2</span><b>直接開平方法</b><small>最自然的起點 (x − 3)² = 16</small></a>
+      <a class="tab" role="tab" href="#complete" data-tab="complete"><span class="star">重點</span><span class="tab-k">解法 3</span><b>配方法</b><small>幾何拼圖 x² + 6x = 7</small></a>
+      <a class="tab" role="tab" href="#formula" data-tab="formula"><span class="tab-k">解法 4</span><b>公式解</b><small>配方法的終極公式化</small></a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ================= 因式分解 ================= -->
+    <section class="lesson" id="sec-factor" data-lesson="factor" hidden>
+      <div class="lesson-head">
+        <div>
+          <p class="eyebrow">解法 1 · 因式分解法</p>
+          <h2>因式分解法：把式子拆成兩個因式相乘</h2>
+          <p class="lede">兩個數相乘等於 0，至少有一個是 0。只要把方程式拆成「(　)(　) = 0」，答案就出來了。</p>
+        </div>
+        <div class="ex">例題 <span class="m" id="fc-ex"><i>x</i><sup>2</sup> − 5<i>x</i> + 6 = 0</span></div>
+      </div>
+      <div class="lesson-grid">
+        <div class="card stage-card">
+          <div class="subtabs" role="group" aria-label="因式分解的方法">
+            <button class="subtab" data-sub="cross" aria-pressed="true">十字交乘</button>
+            <button class="subtab" data-sub="common" aria-pressed="false">提公因式</button>
+            <button class="subtab" data-sub="ident" aria-pressed="false">乘法公式</button>
+          </div>
+          <div class="stage-top"><span class="pill" data-r="count"></span><h3 data-r="title"></h3></div>
+          <div class="stage">
+            <svg id="fc-svg" class="stage-svg" viewBox="0 0 600 360" role="img" aria-label="十字交乘動畫">
+              <text id="fc-e1" class="fc-e" x="190" y="44"></text>
+              <text id="fc-e2" class="fc-e" x="275" y="44"></text>
+              <text id="fc-e3" class="fc-e" x="358" y="44"></text>
+              <text id="fc-e4" class="fc-e" x="430" y="44">= 0</text>
+              <text class="fc-lbl" x="170" y="92" id="fc-lh">頭</text>
+              <text class="fc-lbl" x="320" y="92" id="fc-lt">尾</text>
+              <rect id="fc-b1" class="fc-box fade" x="122" y="102" width="246" height="56" rx="28"/>
+              <rect id="fc-b2" class="fc-box fade" x="122" y="222" width="246" height="56" rx="28"/>
+              <line id="fc-l1" class="draw" x1="196" y1="146" x2="294" y2="236"/>
+              <line id="fc-l2" class="draw" x1="196" y1="236" x2="294" y2="146" style="transition-delay:.35s"/>
+              <text id="fc-h1" class="fc-h tr">x</text>
+              <text id="fc-h2" class="fc-h tr">x</text>
+              <text id="fc-t1" class="fc-t tr"></text>
+              <text id="fc-t2" class="fc-t tr"></text>
+              <g id="fc-cand" class="fade"></g>
+              <text id="fc-p1" class="fc-p fade" x="490" y="132"></text>
+              <text id="fc-p2" class="fc-p fade" x="490" y="252" style="transition-delay:.4s"></text>
+              <g id="fc-sumg" class="fade">
+                <line class="fc-rule" x1="400" y1="290" x2="580" y2="290"/>
+                <text id="fc-sum" class="fc-p fc-sum" x="490" y="322"></text>
+              </g>
+              <text id="fc-r1" class="fc-p fade" x="490" y="132" style="fill:var(--green)"></text>
+              <text id="fc-r2" class="fc-p fade" x="490" y="252" style="fill:var(--green)"></text>
+              <text id="fc-zero" class="fc-p fade" x="300" y="326" style="font-size:26px"></text>
+            </svg>
+            <div id="fc-board" class="board" hidden></div>
+          </div>
+          <div class="eq-strip" id="fc-strip" aria-live="polite"></div>
+          <div class="player"></div>
+        </div>
+        <aside class="side">
+          <div class="card guide"></div>
+          <div class="card lab">
+            <h4>換你試試：十字交乘練習</h4>
+            <p class="lab-eq" id="fp-q"></p>
+            <p class="hint-s">選出「尾巴」常數項的拆法，交叉相乘後要等於中間項：</p>
+            <div class="chips" id="fp-opts"></div>
+            <div class="lab-out" id="fp-fb">點一個拆法看看！</div>
+            <div><button class="btn ghost sm" id="fp-new">換一題</button></div>
+          </div>
+          <div class="card steps"><h4>本單元步驟</h4><ol data-r="list"></ol></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 直接開平方 ================= -->
+    <section class="lesson" id="sec-sqrt" data-lesson="sqrt" hidden>
+      <div class="lesson-head">
+        <div>
+          <p class="eyebrow">解法 2 · 直接開平方法</p>
+          <h2>直接開平方法：等號就是一座天平</h2>
+          <p class="lede">當方程式長得像「(某某)² = 數字」，兩邊同時開根號就好。千萬記得加上 ± 號！</p>
+        </div>
+        <div class="ex">例題 <span class="m" id="sq-ex">(<i>x</i> − 3)<sup>2</sup> = 16</span></div>
+      </div>
+      <div class="lesson-grid">
+        <div class="card stage-card">
+          <div class="stage-top"><span class="pill" data-r="count"></span><h3 data-r="title"></h3></div>
+          <div class="stage">
+            <svg id="sq-svg" class="stage-svg" viewBox="0 0 600 400" role="img" aria-label="天平開平方動畫">
+              <g id="sq-main" class="tr">
+                <rect class="bal-base" x="220" y="360" width="160" height="16" rx="8"/>
+                <rect class="bal-post" x="293" y="118" width="14" height="246" rx="7"/>
+                <g id="sq-panL" class="tr">
+                  <path class="bal-str" d="M120 120 L60 234 M120 120 L180 234"/>
+                  <path class="bal-pan" d="M40 234 h160 a80 24 0 0 1 -160 0 z"/>
+                  <rect id="sq-cardL" class="bal-card" x="44" y="170" width="152" height="60" rx="14"/>
+                  <text id="sq-L" class="bal-txt svm" x="120" y="200"></text>
+                  <text id="sq-fL" class="rootflash svm" x="120" y="196">√</text>
+                </g>
+                <g id="sq-panR" class="tr">
+                  <path class="bal-str" d="M480 120 L420 234 M480 120 L540 234"/>
+                  <path class="bal-pan" d="M400 234 h160 a80 24 0 0 1 -160 0 z"/>
+                  <rect id="sq-cardR" class="bal-card" x="404" y="170" width="152" height="60" rx="14"/>
+                  <text id="sq-R" class="bal-txt svm" x="480" y="200"></text>
+                  <text id="sq-fR" class="rootflash svm" x="480" y="196">√</text>
+                </g>
+                <g id="sq-beam" class="tr" style="transform-origin:300px 119px">
+                  <rect class="bal-beam" x="96" y="112" width="408" height="14" rx="7"/>
+                  <circle class="bal-pivot" cx="300" cy="119" r="11"/>
+                </g>
+              </g>
+              <text id="sq-warn" class="warn sv-ui fade" x="300" y="46" style="opacity:0">只動一邊，天平歪了！</text>
+              <text id="sq-ok" class="ok-t sv-ui fade" x="300" y="46" style="opacity:0">兩邊都開根號，又平衡了！</text>
+              <path id="sq-lnA" class="br-line"/>
+              <path id="sq-lnB" class="br-line" style="transition-delay:.15s"/>
+              <g id="sq-cA" class="tr"><rect class="br-card" x="-130" y="-46" width="260" height="92" rx="18"/><text class="br-main svm" y="-12"></text><text class="br-sub svm" y="24"></text></g>
+              <g id="sq-cB" class="tr"><rect class="br-card" x="-130" y="-46" width="260" height="92" rx="18"/><text class="br-main svm" y="-12"></text><text class="br-sub svm" y="24"></text></g>
+            </svg>
+          </div>
+          <div class="eq-strip" id="sq-strip" aria-live="polite"></div>
+          <div class="player"></div>
+        </div>
+        <aside class="side">
+          <div class="card guide"></div>
+          <div class="card lab">
+            <h4>動手玩：(x − h)² = n</h4>
+            <label for="sq-h">括號裡的 h <output id="sq-hv">3</output></label>
+            <input id="sq-h" type="range" min="-5" max="6" step="1" value="3">
+            <label for="sq-n">右邊的 n <output id="sq-nv">16</output></label>
+            <input id="sq-n" type="range" min="-9" max="49" step="1" value="16">
+            <div class="lab-out" id="sq-out"></div>
+          </div>
+          <div class="card steps"><h4>本單元步驟</h4><ol data-r="list"></ol></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 配方法 ================= -->
+    <section class="lesson" id="sec-complete" data-lesson="complete" hidden>
+      <div class="lesson-head">
+        <div>
+          <p class="eyebrow">解法 3 · 重點核心</p>
+          <h2>配方法：把圖形拼成一個大正方形</h2>
+          <p class="lede">用面積拼圖把左邊「補」成完全平方，就能變成直接開平方的題目。這是公式解的原理！</p>
+        </div>
+        <div class="ex">例題 <span class="m" id="cs-ex"></span></div>
+      </div>
+      <div class="lesson-grid">
+        <div class="card stage-card">
+          <div class="stage-top"><span class="pill" data-r="count"></span><h3 data-r="title"></h3></div>
+          <div class="stage">
+            <svg id="cs-svg" class="stage-svg" viewBox="0 0 600 400" role="img" aria-label="配方法面積拼圖動畫">
+              <g id="cs-fig" class="tr">
+                <g id="cs-blue"><rect class="p-blue" width="180" height="180" rx="4"/><text class="plabel" x="90" y="90" font-size="36" id="cs-bl"></text></g>
+                <text id="cs-plus" class="op-svg fade">+</text>
+                <g id="cs-hA" class="tr"><rect class="p-yellow" rx="4"/><text class="plabel ink fade"></text></g>
+                <g id="cs-hB" class="tr"><rect class="p-yellow" rx="4"/><text class="plabel ink counter"></text></g>
+                <text id="cs-y6" class="plabel ink fade"></text>
+                <g id="cs-gap" class="fade"><rect class="gaprect" rx="3"/><text class="qmark sv-ui">?</text></g>
+                <g id="cs-red" class="drop"><rect class="p-red" rx="3"/><text class="plabel"></text></g>
+                <rect id="cs-bigline" class="bigline fade"/>
+                <text id="cs-dxt" class="dim fade">x</text>
+                <text id="cs-dxl" class="dim fade">x</text>
+                <text id="cs-d6t" class="dim k fade"></text>
+                <text id="cs-d6l" class="dim fade">x</text>
+                <text id="cs-dkt" class="dim k fade"></text>
+                <text id="cs-dkl" class="dim k fade"></text>
+                <g id="cs-big" class="fade"><path class="brace" id="cs-brace"/><text id="cs-bigt" class="dim big"></text><text id="cs-bigl" class="dim big"></text></g>
+              </g>
+              <g id="cs-alg">
+                <text class="alg-l alg-i" x="400" y="104" font-size="30" id="cs-a1"></text>
+                <text class="alg-n alg-i" x="400" y="150">↓ 兩邊開平方（記得 ±）</text>
+                <text class="alg-l alg-i" x="400" y="196" font-size="30" id="cs-a2"></text>
+                <text class="alg-n alg-i" x="400" y="242">↓ 移項</text>
+                <rect class="alg-box alg-i" x="232" y="262" width="336" height="62" rx="16"/>
+                <text class="alg-l alg-i final-t" x="400" y="293" font-size="28" id="cs-a3"></text>
+              </g>
+            </svg>
+          </div>
+          <div class="eq-strip" id="cs-strip" aria-live="polite"></div>
+          <p class="foot">x 是未知數，圖中 x 的長度只是示意；切半、補角的大小會跟著係數改變。</p>
+          <div class="player"></div>
+        </div>
+        <aside class="side">
+          <div class="card guide"></div>
+          <div class="card lab">
+            <h4>動手玩：拉動係數，看缺角怎麼變</h4>
+            <label for="cs-b">一次項係數 b <output id="cs-bv">6</output></label>
+            <input id="cs-b" type="range" min="2" max="12" step="2" value="6">
+            <label for="cs-c">右邊常數 c <output id="cs-cv">7</output></label>
+            <input id="cs-c" type="range" min="0" max="30" step="1" value="7">
+            <div class="lab-out" id="cs-out"></div>
+          </div>
+          <div class="card steps"><h4>本單元步驟</h4><ol data-r="list"></ol></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 公式解 ================= -->
+    <section class="lesson" id="sec-formula" data-lesson="formula" hidden>
+      <div class="lesson-head">
+        <div>
+          <p class="eyebrow">解法 4 · 公式解</p>
+          <h2>公式解：把配方法做成萬用公式</h2>
+          <p class="lede">對 ax² + bx + c = 0 做一次「字母版」的配方法，就得到可以套用在任何題目的公式。</p>
+        </div>
+        <div class="ex">公式 <span class="m"><i>x</i> = <span class="frac"><span class="fn">−<i>b</i> ± <span class="rad"><span class="rs">√</span><span class="ri"><i>b</i><sup>2</sup> − 4<i>ac</i></span></span></span><span class="fd">2<i>a</i></span></span></span></div>
+      </div>
+      <div class="lesson-grid">
+        <div class="card stage-card">
+          <div class="stage-top"><span class="pill" data-r="count"></span><h3 data-r="title"></h3></div>
+          <div class="stage"><div id="fm-board" class="board"></div></div>
+          <div class="player"></div>
+        </div>
+        <aside class="side">
+          <div class="card guide"></div>
+          <div class="card steps"><h4>推導步驟</h4><ol data-r="list"></ol></div>
+        </aside>
+      </div>
+
+      <div class="card explorer">
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <h3>判別式實驗室：D = b² − 4ac</h3>
+          <p class="hint-s">拉動 a、b、c，看判別式的正負怎麼決定「有幾個解」。右邊的曲線是 y = ax² + bx + c（國三會學到），它碰到 x 軸的地方就是方程式的解。</p>
+          <div class="presets">
+            <button class="btn ghost sm" data-pre="1,-5,6">兩相異根</button>
+            <button class="btn ghost sm" data-pre="1,-6,9">重根</button>
+            <button class="btn ghost sm" data-pre="1,2,5">無實數解</button>
+          </div>
+          <div class="lab" style="padding:0">
+            <label for="fx-a">a（不能是 0） <output id="fx-av">1</output></label>
+            <input id="fx-a" type="range" min="-4" max="4" step="1" value="1">
+            <label for="fx-b">b <output id="fx-bv">-5</output></label>
+            <input id="fx-b" type="range" min="-10" max="10" step="1" value="-5">
+            <label for="fx-c">c <output id="fx-cv">6</output></label>
+            <input id="fx-c" type="range" min="-10" max="10" step="1" value="6">
+          </div>
+          <div class="calc" id="fx-calc"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <span class="badge two" id="fx-badge">兩相異實根</span>
+            <span class="hint-s" id="fx-eq"></span>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <div class="zone z-neg"></div><div class="zone z-pos"></div><div class="z0"></div>
+            <div class="mk" id="fx-mk"></div>
+            <span class="lb" style="left:12%">D &lt; 0：無實數解</span>
+            <span class="lb" style="left:50%">D = 0：重根</span>
+            <span class="lb" style="left:86%">D &gt; 0：兩相異根</span>
+          </div>
+          <div class="graph-wrap">
+            <svg id="fx-svg" class="stage-svg" viewBox="0 0 360 240" role="img" aria-label="二次函數圖形">
+              <defs><clipPath id="fx-clip"><rect x="20" y="10" width="320" height="220"/></clipPath></defs>
+              <g id="fx-grid"></g>
+              <path id="fx-curve" class="g-curve" clip-path="url(#fx-clip)"/>
+              <g id="fx-roots"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="chooser">
+    <h2>看到題目，該用哪一招？</h2>
+    <div class="choose-grid">
+      <div class="card choose">
+        <span class="q">很快就能拆開？</span>
+        <span class="m"><i>x</i><sup>2</sup> − 5<i>x</i> + 6 = 0</span>
+        <span class="hint-s">先試因式分解，最快。</span>
+        <a href="#factor">去看因式分解法 →</a>
+      </div>
+      <div class="card choose">
+        <span class="q">長得像「(　)² = 數字」？</span>
+        <span class="m">(<i>x</i> − 3)<sup>2</sup> = 16</span>
+        <span class="hint-s">直接開平方，記得 ±。</span>
+        <a href="#sqrt">去看直接開平方法 →</a>
+      </div>
+      <div class="card choose">
+        <span class="q">怎麼拆都拆不出來？</span>
+        <span class="m"><i>x</i><sup>2</sup> + 4<i>x</i> − 3 = 0</span>
+        <span class="hint-s">用配方法或公式解，保證解得出來。</span>
+        <a href="#formula">去看公式解 →</a>
+      </div>
+    </div>
+    <div class="route">建議學習順序：<span class="s">直接開平方</span>→<span class="s">配方法</span>→<span class="s">公式解</span>，因式分解是隨時可用的捷徑。</div>
+  </section>
+  <footer>鍵盤小技巧：← → 切換步驟，空白鍵播放／暫停。</footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const val = v => typeof v === 'function' ? v() : v;
+
+/* ---------- math text helpers ---------- */
+const M = s => String(s).replace(/[abcxk]/g, '<i>$&</i>').replace(/\^(\d)/g, '<sup>$1</sup>').replace(/-/g, '−');
+const mi = s => `<span class="mi">${M(s)}</span>`;
+const fr = (n, d) => `<span class="frac"><span class="fn">${n}</span><span class="fd">${d}</span></span>`;
+const rad = x => `<span class="rad"><span class="rs">√</span><span class="ri">${x}</span></span>`;
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; };
+function simp(n) { let o = 1, r = n; for (let f = 2; f * f <= r; f++) { while (r % (f * f) === 0) { r /= f * f; o *= f; } } return { o, r }; }
+function sqrtTxt(n) { if (n === 0) return '0'; const { o, r } = simp(n); return r === 1 ? '' + o : (o === 1 ? `√${r}` : `${o}√${r}`); }
+const isSq = n => n >= 0 && Number.isInteger(Math.sqrt(n));
+const pn = n => n < 0 ? `(${n})` : `${n}`;
+function svgM(s, fs) {
+  let out = '', pend = 0; const re = /\^(\d)|([abcxk])|([^abcxk^]+)/g; let m;
+  while ((m = re.exec(s))) {
+    const dy = pend ? ` dy="${pend}"` : ''; pend = 0;
+    if (m[1]) { const up = +(fs * 0.38).toFixed(1); out += `<tspan dy="${-up}" font-size="${(fs * 0.62).toFixed(1)}">${m[1]}</tspan>`; pend = up; }
+    else if (m[2]) out += `<tspan${dy} font-style="italic">${m[2]}</tspan>`;
+    else out += `<tspan${dy}>${m[3].replace(/-/g, '−')}</tspan>`;
+  }
+  if (pend) out += `<tspan dy="${pend}">​</tspan>`;
+  return out;
+}
+function setSvgM(el, s, fs) { el.setAttribute('font-size', fs); el.innerHTML = svgM(s, fs); }
+function polyTxt(a, b, c) {
+  let s = a === 1 ? 'x^2' : a === -1 ? '-x^2' : a + 'x^2';
+  if (b) s += (b > 0 ? ' + ' : ' - ') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x';
+  if (c) s += (c > 0 ? ' + ' : ' - ') + Math.abs(c);
+  return s;
+}
+const shiftTxt = h => h > 0 ? `x - ${h}` : h < 0 ? `x + ${-h}` : 'x';
+function tf(el, x, y, r = 0, s = 1) { el.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`; }
+const op = (el, on) => { el.style.opacity = on ? 1 : 0; };
+function countUp(el, from, to, ms) {
+  const t0 = performance.now();
+  const step = t => { const p = Math.min(1, (t - t0) / ms); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function seqGuard(obj) { const s = ++obj.seq; return (ms, fn) => setTimeout(() => { if (s === obj.seq) fn(); }, ms); }
+const row = (eq, note) => `<div class="eqrow"><div class="eq">${eq}</div>${note ? `<div class="eqnote">${note}</div>` : ''}</div>`;
+const arrow = t => `<span class="arrow">➔<small>${t}</small></span>`;
+
+/* ---------- icons, guide, player ---------- */
+const IC = {
+  replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+  prev: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 5 7 12l8 7z"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 5l8 7-8 7z"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
+};
+const AVATAR = `<svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><rect class="p-blue" x="6" y="14" width="50" height="46" rx="12"/><rect class="p-red" x="38" y="2" width="18" height="18" rx="4" transform="rotate(14 47 11)"/><circle cx="23" cy="35" r="5.5" fill="#fff"/><circle cx="40" cy="35" r="5.5" fill="#fff"/><circle cx="24" cy="36" r="2.6" fill="#17203a"/><circle cx="41" cy="36" r="2.6" fill="#17203a"/><path d="M23 47q8.5 7 17 0" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>`;
+const GUIDE_HTML = `<div class="tutor">${AVATAR}<div class="who"><b>方方老師</b><span>你的數學小幫手</span></div></div><div class="bubble" data-r="say"></div><div class="tip" data-r="tip" hidden></div><div class="quiz" data-r="quiz" hidden></div>`;
+const PLAYER_HTML = `<div class="prog"><div class="prog-track"><div class="prog-fill"></div></div><div class="prog-dots"></div></div>
+<div class="ctrls">
+  <button class="btn ghost" data-a="replay">${IC.replay}<span>重播</span></button>
+  <button class="btn ghost" data-a="prev">${IC.prev}<span>上一步</span></button>
+  <button class="btn primary" data-a="play">${IC.play}<span>播放</span></button>
+  <button class="btn action" data-a="next"><span>下一步</span>${IC.next}</button>
+</div>`;
+
+let TEACHER = false;
+try { TEACHER = localStorage.getItem('qe-teacher') === '1'; } catch (e) {}
+
+function makePlayer(sec, lesson) {
+  $('.guide', sec).innerHTML = GUIDE_HTML;
+  const host = $('.player', sec); host.innerHTML = PLAYER_HTML;
+  const P = { i: 0, playing: false, t: null, lesson, sec };
+  const fill = $('.prog-fill', host), dots = $('.prog-dots', host);
+  const R = k => $(`[data-r="${k}"]`, sec);
+  const bA = a => $(`[data-a="${a}"]`, host);
+  function build() {
+    const S = P.lesson.steps;
+    dots.innerHTML = S.map((s, k) => `<button class="dot" data-k="${k}" aria-label="第 ${k + 1} 步：${s.title}">${k + 1}</button>`).join('');
+    R('list').innerHTML = S.map((s, k) => `<li><button data-k="${k}"><span class="n">${k + 1}</span><span>${s.title}</span></button></li>`).join('');
+  }
+  const jump = e => { const b = e.target.closest('[data-k]'); if (!b) return; P.stop(); const k = +b.dataset.k; P.go(k, k === P.i + 1 ? 'fwd' : 'jump'); };
+  dots.addEventListener('click', jump); R('list').addEventListener('click', jump);
+  host.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'next') { P.stop(); P.go(P.i + 1, 'fwd'); }
+    else if (a === 'prev') { P.stop(); P.go(P.i - 1, 'back'); }
+    else if (a === 'play') P.toggle();
+    else if (a === 'replay') { P.go(0, 'jump'); P.play(true); }
+  });
+  P.go = (k, dir) => {
+    const n = P.lesson.steps.length; k = Math.max(0, Math.min(n - 1, k));
+    clearTimeout(P.t); P.i = k; P.lesson.render(k, dir); P.ui();
+    if (P.playing) P.sched();
+  };
+  P.sched = () => { clearTimeout(P.t); P.t = setTimeout(() => { if (P.i < P.lesson.steps.length - 1) P.go(P.i + 1, 'fwd'); else P.stop(); }, P.lesson.steps[P.i].dur || 5600); };
+  P.play = (fromStart) => { if (!fromStart && P.i >= P.lesson.steps.length - 1) P.go(0, 'jump'); P.playing = true; P.sched(); P.ui(); };
+  P.stop = () => { P.playing = false; clearTimeout(P.t); P.ui(); };
+  P.toggle = () => P.playing ? P.stop() : P.play();
+  P.ui = () => {
+    const S = P.lesson.steps, n = S.length, s = S[P.i];
+    fill.style.width = (n > 1 ? P.i / (n - 1) * 100 : 0) + '%';
+    $$('.dot', dots).forEach((d, k) => { d.classList.toggle('done', k < P.i); d.classList.toggle('cur', k === P.i); });
+    $$('li', R('list')).forEach((d, k) => { d.classList.toggle('done', k < P.i); d.classList.toggle('cur', k === P.i); });
+    R('count').textContent = `步驟 ${P.i + 1} / ${n}`;
+    R('title').textContent = s.title;
+    const say = R('say'), html = val(s.say);
+    if (say.dataset.h !== html) { say.innerHTML = html; say.dataset.h = html; say.style.animation = 'none'; void say.offsetWidth; say.style.animation = ''; }
+    const tip = R('tip'); tip.innerHTML = `<b>給老師的教學提示</b>${val(s.tip) || ''}`; tip.hidden = !TEACHER || !s.tip;
+    const q = R('quiz');
+    if (s.quiz) { const key = P.i + '|' + JSON.stringify(s.quiz()); if (q.dataset.key !== key || q.hidden) { q.dataset.key = key; renderQuiz(q, s.quiz()); } q.hidden = false; } else { q.hidden = true; q.dataset.key = ''; }
+    const nx = S[P.i + 1], nb = bA('next');
+    nb.innerHTML = nx ? `<span>${nx.action || '下一步'}</span>${IC.next}` : '<span>完成！</span>';
+    nb.disabled = !nx; bA('prev').disabled = P.i === 0;
+    bA('play').innerHTML = P.playing ? `${IC.pause}<span>暫停</span>` : `${IC.play}<span>播放</span>`;
+  };
+  P.setLesson = L => { P.stop(); P.lesson = L; build(); P.go(0, 'jump'); };
+  build();
+  return P;
+}
+function renderQuiz(q, d) {
+  q.innerHTML = `<p class="qq">小測驗：${d.q}</p><div class="qopts">${d.opts.map((o, k) => `<button class="qopt" data-k="${k}">${o.t}</button>`).join('')}</div><p class="qfb" aria-live="polite"></p>`;
+  q.onclick = e => {
+    const b = e.target.closest('.qopt'); if (!b) return;
+    const o = d.opts[+b.dataset.k];
+    b.classList.add(o.ok ? 'ok' : 'bad');
+    $('.qfb', q).innerHTML = o.why;
+  };
+}
+
+/* =========================================================
+   配方法  x² + bx = c
+   ========================================================= */
+const CS = { b: 6, c: 7, k: 3, seq: 0, st: null, tw: 0 };
+const X = 180, U = 22, GAP = 56;
+const cs = id => document.getElementById('cs-' + id);
+function csNums() { const K = CS.b / 2, k2 = K * K, n = CS.c + k2; return { K, k2, n, b: CS.b, c: CS.c, kx: K === 1 ? 'x' : K + 'x' }; }
+function csGeom() {
+  const { K, k2, b } = csNums(); const w = CS.k * U, YX = X + GAP;
+  const fs = Math.max(12, Math.min(22, w * 0.34));
+  setSvgM(cs('bl'), 'x^2', 36);
+  ['hA', 'hB'].forEach(id => {
+    const g = cs(id), r = $('rect', g), t = $('text', g);
+    r.setAttribute('width', w); r.setAttribute('height', X);
+    t.setAttribute('x', w / 2); t.setAttribute('y', X / 2); setSvgM(t, K === 1 ? 'x' : K + 'x', fs);
+  });
+  const y6 = cs('y6'); y6.setAttribute('x', YX + w); y6.setAttribute('y', X / 2); setSvgM(y6, b + 'x', 26);
+  const pl = cs('plus'); pl.setAttribute('x', X + GAP / 2); pl.setAttribute('y', X / 2);
+  const gr = $('rect', cs('gap')); gr.setAttribute('x', X); gr.setAttribute('y', X); gr.setAttribute('width', w); gr.setAttribute('height', w);
+  const gq = $('text', cs('gap')); gq.setAttribute('x', X + w / 2); gq.setAttribute('y', X + w / 2); gq.setAttribute('font-size', Math.max(16, w * 0.6));
+  const rr = $('rect', cs('red')); rr.setAttribute('width', w); rr.setAttribute('height', w);
+  const rt = $('text', cs('red')); rt.setAttribute('x', w / 2); rt.setAttribute('y', w / 2); setSvgM(rt, '' + k2, Math.max(12, Math.min(26, w * 0.4)));
+  const bl = cs('bigline'); bl.setAttribute('x', 0); bl.setAttribute('y', 0); bl.setAttribute('width', X + w); bl.setAttribute('height', X + w); bl.setAttribute('rx', 6);
+  const at = (id, x, y, s) => { const e = cs(id); e.setAttribute('x', x); e.setAttribute('y', y); if (s != null) e.textContent = s; };
+  at('dxt', X / 2, -16); at('dxl', -18, X / 2);
+  at('d6t', YX + w, -16, b); at('d6l', YX - 14, X / 2);
+  at('dkt', X + w / 2, -16, K); at('dkl', -18, X + w / 2, K);
+  const S = X + w;
+  cs('brace').setAttribute('d', `M0 -40 V-48 M0 -44 H${S} M${S} -40 V-48 M-44 0 H-52 M-48 0 V${S} M-44 ${S} H-52`);
+  const bt = cs('bigt'); bt.setAttribute('x', S / 2); bt.setAttribute('y', -62); setSvgM(bt, `x + ${K}`, 22);
+  const bg = cs('bigl'); bg.setAttribute('x', -66); bg.setAttribute('y', S / 2); setSvgM(bg, `x + ${K}`, 22);
+  bg.setAttribute('transform', `rotate(-90 -66 ${S / 2})`);
+}
+function csApply(st) {
+  CS.st = st; const w = CS.k * U, YX = X + GAP;
+  if (st.phase === 'start') { tf(cs('hA'), YX, 0); tf(cs('hB'), YX + w, 0, 0); }
+  else if (st.phase === 'split') { tf(cs('hA'), YX - 12, 0); tf(cs('hB'), YX + w + 12, 0, 0); }
+  else { tf(cs('hA'), X, 0); tf(cs('hB'), X, X, 90); }
+  const hbT = $('text', cs('hB')), haT = $('text', cs('hA'));
+  hbT.style.transform = st.phase === 'moved' ? 'rotate(-90deg)' : 'rotate(0deg)';
+  const halves = st.phase !== 'start';
+  op(haT, halves); hbT.style.opacity = halves ? 1 : 0;
+  op(cs('y6'), !halves); op(cs('plus'), !halves); op(cs('d6t'), !halves); op(cs('d6l'), !halves);
+  op(cs('dkt'), st.phase === 'moved' && !st.big); op(cs('dkl'), st.phase === 'moved' && !st.big);
+  op(cs('dxt'), !st.big); op(cs('dxl'), !st.big);
+  op(cs('gap'), st.gap);
+  if (st.red) { tf(cs('red'), X, X); cs('red').style.opacity = 1; } else { tf(cs('red'), X, X - 380); cs('red').style.opacity = 0; }
+  op(cs('big'), st.big); op(cs('bigline'), st.big);
+  if (st.shrink) tf(cs('fig'), 46, 150, 0, 0.5); else tf(cs('fig'), 78, 74, 0, 1);
+  cs('alg').classList.toggle('on', !!st.alg);
+}
+function csAlgText() {
+  const { K, n } = csNums();
+  setSvgM(cs('a1'), `(x + ${K})^2 = ${n}`, 30);
+  if (isSq(n)) {
+    const r = Math.sqrt(n);
+    setSvgM(cs('a2'), `x + ${K} = ±${r}`, 30);
+    setSvgM(cs('a3'), r === 0 ? `x = ${-K}（重根）` : `x = ${r - K}  或  x = ${-r - K}`, 28);
+  } else {
+    setSvgM(cs('a2'), `x + ${K} = ±${sqrtTxt(n)}`, 30);
+    setSvgM(cs('a3'), `x = ${-K} ± ${sqrtTxt(n)}`, 28);
+  }
+}
+function csStrip(i, dir, later) {
+  const { K, k2, n, b, c, kx } = csNums();
+  const X2 = `<span class="tk tb">${M('x^2')}</span>`, BX = `<span class="tk ty">${M(b + 'x')}</span>`, KX = `<span class="tk ty">${M(kx)}</span>`;
+  const o = s => `<span class="op">${s}</span>`; const el = cs('strip');
+  if (i === 0) el.innerHTML = row(`${X2}${o('+')}${BX}${o('=')}<span class="num">${c}</span>`, '藍色面積 ＋ 黃色面積 ＝ 總面積');
+  else if (i === 1) el.innerHTML = row(`${X2}${o('+')}${KX}${o('+')}${KX}${o('=')}<span class="num">${c}</span>`, `${b}x 切成兩半，每塊 ${kx}`);
+  else if (i === 2) el.innerHTML = row(`${X2}${o('+')}${BX}${o('+')}<span class="tk tq">?</span>${o('=')}<span class="num">${c}</span>${o('+')}<span class="tk tq">?</span>`, '缺角補多少？兩邊都要加');
+  else if (i === 3) {
+    el.innerHTML = row(`${X2}${o('+')}${BX}<span class="tk tr-c pop">+ ${k2}</span>${o('=')}<span class="num">${c}</span><span class="tk tr-c pop">+ ${k2}</span>`, `缺角面積 ${K} × ${K} = ${k2}，左右同加`)
+      + `<div class="eqrow" id="cs-row2" style="${dir === 'fwd' ? 'opacity:0' : ''}"><div class="eq"><span class="tk tg">${M(`(x + ${K})^2`)}</span>${o('=')}<span class="num" id="cs-cnt">${dir === 'fwd' ? c : n}</span></div><div class="eqnote">${c} + ${k2} = ${n}，大正方形邊長 x + ${K}</div></div>`;
+    if (dir === 'fwd') later(1100, () => { const r2 = $('#cs-row2'); if (!r2) return; r2.style.opacity = ''; r2.style.animation = 'rise .45s ease both'; countUp($('#cs-cnt'), c, n, 900); });
+  } else {
+    let mid, fin;
+    if (isSq(n)) { const r = Math.sqrt(n); mid = M(`x + ${K} = ±${r}`); fin = r === 0 ? M(`x = ${-K}`) + '（重根）' : `${M(`x = ${r - K}`)} 或 ${M(`x = ${-r - K}`)}`; }
+    else { mid = M(`x + ${K} = ±${sqrtTxt(n)}`); fin = M(`x = ${-K} ± ${sqrtTxt(n)}`); }
+    el.innerHTML = row(`${M(`(x + ${K})^2 = ${n}`)}${arrow('開平方')}${mid}${arrow('移項')}<span class="tk tg">${fin}</span>`, '');
+  }
+}
+function csRender(i, dir) {
+  const later = seqGuard(CS);
+  const st = { phase: i >= 1 ? 'moved' : 'start', gap: i === 2, red: i >= 3, big: i >= 3, shrink: i >= 4, alg: i >= 4 };
+  if (i === 1 && dir === 'fwd') { csApply({ ...st, phase: 'split' }); later(650, () => csApply(st)); }
+  else if (i === 3 && dir === 'fwd') { csApply({ ...st, big: false, gap: true }); later(1000, () => csApply(st)); }
+  else csApply(st);
+  csAlgText(); csStrip(i, dir, later);
+}
+function csOut() {
+  const { K, k2, n, b, c } = csNums();
+  cs('ex').innerHTML = M(`x^2 + ${b}x = ${c}`);
+  const roots = isSq(n) ? (n === 0 ? M(`x = ${-K}`) : `${M(`x = ${Math.sqrt(n) - K}`)} 或 ${M(`x = ${-Math.sqrt(n) - K}`)}`) : M(`x = ${-K} ± ${sqrtTxt(n)}`);
+  cs('out').innerHTML = `方程式 <span class="m">${M(`x^2 + ${b}x = ${c}`)}</span><br>切半：每塊寬 <b>${b} ÷ 2 = ${K}</b><br>缺角面積：<span class="m">${K} × ${K} = ${k2}</span><br>補完：<span class="m">${M(`(x + ${K})^2 = ${n}`)}</span><br>答案：<span class="m">${roots}</span>`;
+}
+const csLesson = {
+  steps: [
+    { title: '藍色正方形＋黃色長方形', action: '開始', dur: 6000,
+      say: () => { const { b, c } = csNums(); return `先把算式變成圖形！藍色正方形邊長是 ${mi('x')}，面積 ${mi('x^2')}；黃色長方形長 ${b}、寬 ${mi('x')}，面積 ${mi(b + 'x')}。兩塊合起來，總面積是 <b>${c}</b>。`; },
+      tip: '先讓學生說出每一塊的長、寬和面積，建立「代數式 = 面積」的連結。可以問：x² 為什麼是正方形？' },
+    { title: '切半並移動', action: '切半並移動', dur: 6000,
+      say: () => { const { K, b } = csNums(); return `把黃色長方形<b>對半切</b>，變成兩塊 ${K} × ${mi('x')}。一塊貼到右邊，另一塊轉 90° 貼到下面。看，快變成一個大正方形了！`; },
+      tip: '強調「切一半」就是「一次項係數 ÷ 2」，這是配方法最關鍵的動作，之後公式解的 b/2a 也是從這裡來。' },
+    { title: '找出缺角', action: '找出缺角', dur: 7000,
+      say: () => { const { K } = csNums(); return `咦？右下角<b>缺了一塊</b>！它的長和寬都是 ${K}。要補多大的面積，才能變成完整的正方形？`; },
+      tip: '先別公布答案，讓學生用手比出缺角的長和寬，再回答小測驗。',
+      quiz: () => { const { K, k2, b } = csNums(); const opts = [
+        { t: `${K} × ${K} = ${k2}`, ok: true, why: `答對了！缺角是邊長 ${K} 的正方形，面積 ${k2}。` },
+        { t: `${b} × ${b} = ${b * b}`, ok: false, why: `太大囉！黃色已經切成兩半，缺角的邊長是 ${K}，不是 ${b}。` },
+        { t: `${K} × ${b} = ${K * b}`, ok: false, why: `缺角是正方形，長和寬一樣都是 ${K} 喔。` }];
+        const rot = b % 3; return { q: '缺角的面積是多少？', opts: opts.slice(rot).concat(opts.slice(0, rot)) }; } },
+    { title: '補齊缺角', action: '補齊缺角', dur: 7000,
+      say: () => { const { K, k2, n, c } = csNums(); return `補上一塊 ${K} × ${K} = ${k2} 的紅色正方形，大正方形完成，邊長是 ${mi('x + ' + K)}！左邊多了 ${k2}，右邊也要加 ${k2} 才公平：${c} + ${k2} = <b>${n}</b>。`; },
+      tip: '等量公理：等號兩邊同加一個數，仍然相等。可以反問：如果只有左邊加 9 會怎樣？' },
+    { title: '變回代數式', action: '轉成算式', dur: 7000,
+      say: () => { const { K, n } = csNums(); if (isSq(n)) { const r = Math.sqrt(n); return r === 0 ? `大正方形面積 ${mi(`(x + ${K})^2`)} = 0，只有 ${mi(`x + ${K} = 0`)}，所以 ${mi(`x = ${-K}`)}（重根）。` : `大正方形面積 ${mi(`(x + ${K})^2`)} = ${n}，所以 ${mi('x + ' + K)} 是「平方等於 ${n}」的數：${r} 或 −${r}。答案 ${mi(`x = ${r - K}`)} 或 ${mi(`x = ${-r - K}`)}，<b>負的別忘了</b>！`; } return `${mi(`(x + ${K})^2`)} = ${n}，${n} 不是完全平方數也沒關係，開根號得 ${mi(`x + ${K} = ±${sqrtTxt(n)}`)}，所以 ${mi(`x = ${-K} ± ${sqrtTxt(n)}`)}。`; },
+      tip: '負的解（如 x = −7）畫不出圖形，因為邊長不能是負的。圖形是幫助理解的工具，代數上兩個解都成立，請學生代回原式驗算。' }
+  ],
+  render: csRender
+};
+function csTween(toK) {
+  cancelAnimationFrame(CS.tw); const from = CS.k, t0 = performance.now(), svg = $('#cs-svg');
+  svg.classList.add('instant');
+  const step = t => { const p = Math.min(1, (t - t0) / 320); CS.k = from + (toK - from) * (1 - Math.pow(1 - p, 3)); csGeom(); csApply(CS.st);
+    if (p < 1) CS.tw = requestAnimationFrame(step); else requestAnimationFrame(() => svg.classList.remove('instant')); };
+  CS.tw = requestAnimationFrame(step);
+}
+
+/* =========================================================
+   直接開平方  (x − h)² = n
+   ========================================================= */
+const SQ = { h: 3, n: 16, seq: 0 };
+const sq = id => document.getElementById('sq-' + id);
+function sqNums() {
+  const { h, n } = SQ; const L0 = h === 0 ? 'x^2' : `(${shiftTxt(h)})^2`, L1 = shiftTxt(h);
+  const perfect = isSq(n), r = n >= 0 ? sqrtTxt(n) : '', rv = perfect ? Math.sqrt(n) : null;
+  return { h, n, L0, L1, perfect, r, rv, R1: n > 0 ? `±${r}` : n === 0 ? '0' : '?' };
+}
+const xExpr = (h, sign, r) => h === 0 ? (sign < 0 ? `-${r}` : r) : `${h} ${sign < 0 ? '-' : '+'} ${r}`;
+const subExpr = (v, h) => h === 0 ? `${v}` : h > 0 ? `${v} - ${h}` : `${v} + ${-h}`;
+function sqTilt(deg) {
+  sq('beam').style.transform = `rotate(${deg}deg)`;
+  const dy = 180 * Math.sin(deg * Math.PI / 180);
+  tf(sq('panL'), 0, -dy); tf(sq('panR'), 0, dy);
+}
+function flash(el) { el.classList.remove('go'); void el.getBoundingClientRect(); el.classList.add('go'); }
+function sqCard(g, show, cx, cy, main, sub, cls) {
+  if (show) { tf(g, cx, cy, 0, 1); g.style.opacity = 1; } else { tf(g, 300, 200, 0, 0.3); g.style.opacity = 0; }
+  const t = $$('text', g); setSvgM(t[0], main || '', 24); setSvgM(t[1], sub || '', 16);
+  const r = $('rect', g); r.classList.toggle('win', cls === 'win'); r.classList.toggle('none', cls === 'none');
+}
+function sqRender(i, dir) {
+  seqGuard(SQ);
+  const N = sqNums(), { h, n, L0, L1, perfect, r, rv, R1 } = N;
+  sqTilt(i === 1 ? 8 : 0);
+  setSvgM(sq('L'), i >= 1 ? L1 : L0, 26);
+  setSvgM(sq('R'), i >= 2 ? R1 : '' + n, 26);
+  sq('cardR').classList.toggle('pm', i === 2 && n > 0);
+  if (dir === 'fwd' && i === 1) flash(sq('fL'));
+  if (dir === 'fwd' && i === 2) flash(sq('fR'));
+  op(sq('warn'), i === 1); op(sq('ok'), i === 2 && n >= 0);
+  if (i >= 3) tf(sq('main'), 150, 0, 0, 0.5); else tf(sq('main'), 0, 0, 0, 1);
+  const two = n > 0, showBr = i >= 3;
+  sq('lnA').setAttribute('d', two ? 'M300 192 L165 254' : 'M300 192 L300 254');
+  sq('lnB').setAttribute('d', 'M300 192 L435 254');
+  sq('lnA').classList.toggle('on', showBr); sq('lnB').classList.toggle('on', showBr && two);
+  const A = sq('cA'), B = sq('cB');
+  if (!showBr) { sqCard(A, false); sqCard(B, false); }
+  else if (n < 0) { sqCard(A, true, 300, 300, '無實數解', '沒有數的平方是負的', 'none'); sqCard(B, false); }
+  else if (n === 0) {
+    const main = i === 3 ? `${L1} = 0` : `x = ${h}（重根）`;
+    sqCard(A, true, 300, 300, main, i >= 5 ? `代回：(${subExpr(h, h)})^2 = 0 ✓` : '', i >= 4 ? 'win' : ''); sqCard(B, false);
+  } else {
+    const mk = sign => {
+      const v = perfect ? h + sign * rv : null;
+      const main = i === 3 ? `${L1} = ${sign < 0 ? '-' : ''}${r}` : `x = ${xExpr(h, sign, r)}${perfect && h !== 0 ? ' = ' + v : ''}`;
+      const sub = i >= 5 ? (perfect ? `代回：(${subExpr(v, h)})^2 = ${n} ✓` : `代回：(${sign < 0 ? '-' : ''}${r})^2 = ${n} ✓`) : '';
+      return [main, sub];
+    };
+    const [m1, s1] = mk(1), [m2, s2] = mk(-1);
+    sqCard(A, true, 165, 300, m1, s1, i >= 4 ? 'win' : ''); sqCard(B, true, 435, 300, m2, s2, i >= 4 ? 'win' : '');
+  }
+  sqStrip(i, N);
+}
+function sqStrip(i, N) {
+  const { h, n, L0, L1, perfect, r, rv } = N; const el = sq('strip');
+  if (i === 0) el.innerHTML = row(M(`${L0} = ${n}`), '左右兩邊一樣重');
+  else if (i === 1) el.innerHTML = row(`${M(L1)} <span class="op" style="color:var(--red)">≠</span> ${M('' + n)}`, '只對一邊開根號，等號就不成立了！');
+  else if (i === 2) el.innerHTML = n > 0 ? row(`${M(L1)} = <span class="tk ty pop">±${M(r)}</span>`, perfect ? `因為 ${rv}² = ${n}，(−${rv})² 也 = ${n}` : `√${n} 不是整數也沒關係，保留根號`) : n === 0 ? row(M(`${L1} = 0`), '0 開根號還是 0，只有一種情況') : row(`${M(`${L0} = ${n}`)}`, '右邊是負數，平方不可能是負的 → 無實數解');
+  else if (n < 0) el.innerHTML = row(`<span class="tk tr-c">無實數解</span>`, '任何數的平方都 ≥ 0');
+  else if (n === 0) el.innerHTML = row(i === 3 ? M(`${L1} = 0`) : `<span class="tk tg">${M('x = ' + h)}</span>`, i === 3 ? '只有一條路' : '兩個解一樣，叫做重根');
+  else if (i === 3) el.innerHTML = row(`${M(`${L1} = ${r}`)} <span class="op">或</span> ${M(`${L1} = -${r}`)}`, '「±」拆成兩個一次方程式');
+  else {
+    const v1 = perfect ? M(`x = ${h + rv}`) : M(`x = ${xExpr(h, 1, r)}`), v2 = perfect ? M(`x = ${h - rv}`) : M(`x = ${xExpr(h, -1, r)}`);
+    el.innerHTML = row(`<span class="tk tg">${v1}</span> <span class="op">或</span> <span class="tk tg">${v2}</span>`, i === 5 ? '兩個答案代回去都成立 ✓' : '移項，求出 x');
+  }
+}
+function sqOut() {
+  const N = sqNums(), { h, n, L0, perfect, r, rv } = N;
+  sq('ex').innerHTML = M(`${L0} = ${n}`);
+  let res;
+  if (n < 0) res = '<b style="color:var(--red)">無實數解</b>（平方不會是負數）';
+  else if (n === 0) res = `只有一個解：<span class="m">${M('x = ' + h)}</span>（重根）`;
+  else res = `兩個解：<span class="m">${perfect ? `${M('x = ' + (h + rv))} 或 ${M('x = ' + (h - rv))}` : M(`x = ${h} ± ${r}`)}</span>`;
+  sq('out').innerHTML = `方程式 <span class="m">${M(`${L0} = ${n}`)}</span><br>${res}<br><span class="hint-s">試試把 n 拉到 0 或負數，看看會發生什麼事。</span>`;
+}
+const sqLesson = {
+  steps: [
+    { title: '天平平衡', action: '開始', dur: 5200,
+      say: () => { const { L0, n } = sqNums(); return `等號就像一座天平。左盤放 ${mi(L0)}，右盤放 ${n}，兩邊一樣重，所以天平是平的。`; },
+      tip: '用天平比喻等式，為「兩邊做同樣的事」鋪路。' },
+    { title: '只開左邊？', action: '左邊開根號', dur: 5600,
+      say: () => { const { L0, L1 } = sqNums(); return `如果只把左邊開根號，${mi(L0)} 變成 ${mi(L1)}，右邊卻沒動……<b>天平歪了！</b>等號兩邊一定要做一樣的事。`; },
+      tip: '故意示範錯誤做法，讓學生自己發現「只動一邊」的問題。' },
+    { title: '兩邊都開根號', action: '右邊也開根號', dur: 6400,
+      say: () => { const { n, perfect, r, rv } = sqNums(); if (n < 0) return `右邊是 ${n}，是<b>負數</b>！任何數平方後都不會是負的，所以這題<b>無實數解</b>。`; if (n === 0) return '右邊是 0，0 開根號還是 0，只有一種可能。'; return perfect ? `右邊也開根號，天平又平了！小心：${rv}² = ${n}，(−${rv})² 也等於 ${n}，所以要寫 <b>±${rv}</b>。` : `右邊開根號是 ${mi(r)}，${n} 不是完全平方數，就保留根號。別忘了 <b>±</b>！`; },
+      tip: '最常見的錯誤是漏掉負的那個根。可以請學生舉例：哪些數的平方是 16？' },
+    { title: '分成兩條路', action: '拆成兩種情況', dur: 5600,
+      say: () => { const { n } = sqNums(); return n > 0 ? '「±」代表兩種可能，所以拆成兩個一次方程式，分開解。' : n === 0 ? '±0 都是 0，所以只剩一條路。' : '右邊是負數，兩條路都走不通，這題沒有實數解。'; },
+      tip: '這一步把「一元二次」降成「一元一次」，是所有解法共同的想法。' },
+    { title: '移項求 x', action: '移項', dur: 5600,
+      say: () => { const { h, n } = sqNums(); if (n < 0) return '沒有實數解，就不用移項囉。'; const mv = h > 0 ? `兩邊同加 ${h}` : h < 0 ? `兩邊同減 ${-h}` : '左邊已經只剩 x'; return `${mv}，就把 x 單獨留在左邊了。`; },
+      tip: '提醒移項要變號，也可以說成「兩邊同加同減」。' },
+    { title: '代回驗算', action: '驗算', dur: 6000,
+      say: '把答案代回原來的方程式檢查，兩個都成立就大功告成！養成驗算的好習慣，考試不怕粗心。',
+      tip: '驗算能抓出符號錯誤，鼓勵學生每題都做。' }
+  ],
+  render: sqRender
+};
+
+/* =========================================================
+   因式分解：十字交乘 / 提公因式 / 乘法公式
+   ========================================================= */
+const FC = { seq: 0 };
+const fc = id => document.getElementById('fc-' + id);
+function fcInit() {
+  setSvgM(fc('e1'), 'x^2', 32); setSvgM(fc('e2'), '- 5x', 32); setSvgM(fc('e3'), '+ 6', 32);
+  fc('t1').textContent = '−2'; fc('t2').textContent = '−3';
+  const cands = [['1 × 6', '和 7'], ['2 × 3', '和 5'], ['(−1) × (−6)', '和 −7'], ['(−2) × (−3)', '和 −5']];
+  fc('cand').innerHTML = `<text class="fc-lbl" x="490" y="92">6 可以拆成：</text>` + cands.map((c, k) => {
+    const y = 128 + k * 40, pick = k === 3;
+    return `${pick ? `<rect class="fc-candbox" x="404" y="${y - 17}" width="176" height="34" rx="17"/>` : ''}<text class="fc-cand${pick ? ' pick' : ''}" x="418" y="${y}">${c[0]}</text><text class="fc-cand${pick ? ' pick' : ''}" x="568" y="${y}" text-anchor="end" style="font-family:var(--f-body);font-size:13px">${c[1]}</text>`;
+  }).join('');
+  setSvgM(fc('p1'), 'x · (-3) = -3x', 23); setSvgM(fc('p2'), 'x · (-2) = -2x', 23);
+  setSvgM(fc('sum'), '-3x + (-2x) = -5x ✓', 23);
+  setSvgM(fc('r1'), '→ (x - 2)', 26); setSvgM(fc('r2'), '→ (x - 3)', 26);
+  setSvgM(fc('zero'), '(x - 2)(x - 3) = 0', 26);
+}
+function fcCrossRender(i, dir) {
+  seqGuard(FC);
+  $('#fc-svg').hidden = false; fc('board').hidden = true; fc('strip').hidden = false;
+  if (i >= 1) { tf(fc('h1'), 170, 132); tf(fc('h2'), 170, 252); fc('h1').style.opacity = 1; fc('h2').style.opacity = 1; }
+  else { tf(fc('h1'), 190, 44, 0, .6); tf(fc('h2'), 190, 44, 0, .6); fc('h1').style.opacity = 0; fc('h2').style.opacity = 0; }
+  if (i >= 2) { tf(fc('t1'), 320, 132); tf(fc('t2'), 320, 252); fc('t1').style.opacity = 1; fc('t2').style.opacity = 1; }
+  else { tf(fc('t1'), 358, 44, 0, .6); tf(fc('t2'), 358, 44, 0, .6); fc('t1').style.opacity = 0; fc('t2').style.opacity = 0; }
+  op(fc('lh'), i >= 1); op(fc('lt'), i >= 2);
+  fc('e1').classList.toggle('hi', i === 1); fc('e3').classList.toggle('hi', i === 2); fc('e2').classList.toggle('hi', i === 4);
+  op(fc('cand'), i === 2);
+  ['l1', 'l2'].forEach(id => { fc(id).classList.toggle('on', i >= 3); fc(id).style.opacity = i >= 5 ? .2 : 1; });
+  op(fc('p1'), i === 3 || i === 4); op(fc('p2'), i === 3 || i === 4); op(fc('sumg'), i === 4);
+  op(fc('b1'), i >= 5); op(fc('b2'), i >= 5); op(fc('r1'), i >= 5); op(fc('r2'), i >= 5); op(fc('zero'), i >= 6);
+  const el = fc('strip');
+  const S = [
+    () => row(M('x^2 - 5x + 6 = 0'), '目標：寫成 (x + ?)(x + ?) = 0'),
+    () => row(`<span class="tk tb">${M('x^2')}</span> = ${M('x')} × ${M('x')}`, '拆頭：兩個 x 直直排在左邊'),
+    () => row(`<span class="tk tr-c">6</span> = (−2) × (−3)`, '拆尾：常數為正、中間項為負 → 兩個都是負數'),
+    () => row(`${M('x')} × (−3) = ${M('-3x')} <span class="op">，</span> ${M('x')} × (−2) = ${M('-2x')}`, '斜斜地交叉相乘'),
+    () => row(`${M('-3x + (-2x)')} = <span class="tk tg">${M('-5x')}</span> ✓`, '和題目的中間項一樣，拆對了！'),
+    () => row(`<span class="tk tg">${M('(x - 2)(x - 3) = 0')}</span>`, '橫著讀：上排 (x − 2)，下排 (x − 3)'),
+    () => row(`${M('x - 2 = 0')} <span class="op">或</span> ${M('x - 3 = 0')}${arrow('求解')}<span class="tk tg">${M('x = 2')} 或 ${M('x = 3')}</span>`, '')
+  ];
+  el.innerHTML = S[i]();
+}
+const fcCross = {
+  steps: [
+    { title: '認識題目', action: '開始', dur: 5200, say: `我們要把 ${mi('x^2 - 5x + 6')} 拆成兩個一次式相乘，像 ${mi('(x + ?)(x + ?)')}。十字交乘就是找出「?」的好方法！`, tip: '先複習乘法：(x + p)(x + q) = x² + (p + q)x + pq，常數是「相乘」、中間項是「相加」。' },
+    { title: '拆頭', action: '拆頭', dur: 5000, say: `先拆「頭」：${mi('x^2 = x × x')}，把兩個 ${mi('x')} 直直寫在左邊。`, tip: '首項係數不是 1 時（例如 2x²），就拆成 2x 和 x。' },
+    { title: '拆尾', action: '拆尾', dur: 6400, say: '再拆「尾」：6 有好幾種拆法。常數 +6 是正的、中間項 −5x 是負的，所以兩個數都要是<b>負數</b>，試試 (−2) 和 (−3)！', tip: '可以讓學生先列出所有拆法，再用正負號規則篩選，培養有系統地嘗試。' },
+    { title: '交叉相乘', action: '交叉相乘', dur: 5600, say: `沿著斜線交叉相乘：${mi('x')} × (−3) = ${mi('-3x')}，${mi('x')} × (−2) = ${mi('-2x')}。`, tip: '交叉乘積就是展開 (x − 2)(x − 3) 時的「外項」和「內項」。' },
+    { title: '檢驗中間項', action: '檢驗中間項', dur: 5600, say: `把兩個交叉乘積加起來：${mi('-3x + (-2x) = -5x')}，跟題目的中間項<b>一模一樣</b>，拆對了！`, tip: '如果不一樣，就回到「拆尾」換一組再試。' },
+    { title: '橫著寫', action: '橫著寫', dur: 5200, say: `每一橫排就是一個因式：上面是 ${mi('(x - 2)')}，下面是 ${mi('(x - 3)')}。`, tip: '口訣：直的拆、斜的乘、橫的寫。' },
+    { title: '求出解', action: '求出解', dur: 6000, say: `兩數相乘等於 0，至少有一個是 0。所以 ${mi('x - 2 = 0')} 或 ${mi('x - 3 = 0')}，答案是 ${mi('x = 2')} 或 ${mi('x = 3')}。`, tip: '強調「積為 0」原理，這是所有因式分解解法的依據。' }
+  ],
+  render: fcCrossRender
+};
+function boardLesson(boardEl, lines, steps, onShow) {
+  return {
+    steps,
+    lines,
+    render(i) {
+      onShow && onShow();
+      if (boardEl.dataset.owner !== steps[0].title) {
+        boardEl.dataset.owner = steps[0].title;
+        boardEl.innerHTML = lines.map(l => `<div class="bline"><div class="bmath">${l.m}</div><div class="bnote">${l.note}</div></div>`).join('');
+      }
+      $$('.bline', boardEl).forEach((b, k) => { b.hidden = k > i; b.classList.toggle('past', k < i); b.classList.toggle('now', k === i); });
+    }
+  };
+}
+const showBoard = () => { $('#fc-svg').hidden = true; fc('board').hidden = false; fc('strip').hidden = true; };
+const xi = '<span class="hl-c">' + M('x') + '</span>';
+const fcCommon = boardLesson($('#fc-board'), [
+  { m: M('x^2 - 4x = 0'), note: '每一項都有 x' },
+  { m: `${xi} · ${M('x')} − 4 · ${xi} = 0`, note: '把共同的 x 圈出來' },
+  { m: `${xi}(${M('x - 4')}) = 0`, note: '提出公因式 x' },
+  { m: `${M('x = 0')} 或 ${M('x - 4 = 0')} ${arrow('')} <span class="final">${M('x = 0')} 或 ${M('x = 4')}</span>`, note: '注意：x = 0 也是解！' }
+], [
+  { title: '觀察每一項', action: '開始', say: `看看 ${mi('x^2 - 4x')}，兩項裡面都有 ${mi('x')}，這就是「公因式」。`, tip: '先讓學生找出每一項共同的部分（數字或文字都可以）。' },
+  { title: '圈出公因式', action: '圈出公因式', say: `${mi('x^2')} 是 ${mi('x · x')}，${mi('4x')} 是 ${mi('4 · x')}，兩邊都有一個 ${mi('x')}！`, tip: '' },
+  { title: '提出來', action: '提出來', say: `把共同的 ${mi('x')} 提到括號外面，變成 ${mi('x(x - 4) = 0')}。`, tip: '可以用分配律展開檢查。' },
+  { title: '求出解', action: '求出解', say: `${mi('x')} 和 ${mi('(x - 4)')} 相乘是 0，所以 ${mi('x = 0')} 或 ${mi('x = 4')}。`, tip: '常見錯誤：兩邊同除以 x，會漏掉 x = 0 這個解。' }
+], showBoard);
+const fcIdent = boardLesson($('#fc-board'), [
+  { m: `${M('x^2 - 9 = 0')} ${arrow('')} ${M('x^2 - 3^2 = 0')}`, note: '平方差：a² − b² = (a + b)(a − b)' },
+  { m: `${M('(x + 3)(x - 3) = 0')} ${arrow('')} <span class="final">${M('x = -3')} 或 ${M('x = 3')}</span>`, note: '兩個因式分別等於 0' },
+  { m: `${M('x^2 + 6x + 9 = 0')} ${arrow('')} ${M('x^2 + 2 · x · 3 + 3^2 = 0')}`, note: '和的平方：a² + 2ab + b² = (a + b)²' },
+  { m: `${M('(x + 3)^2 = 0')} ${arrow('')} <span class="final">${M('x = -3')}（重根）</span>`, note: '兩個解一樣，叫做重根' }
+], [
+  { title: '平方差公式', action: '開始', say: `${mi('x^2 - 9')} 的 9 是 3²，是「平方減平方」，可以用平方差公式！`, tip: '請學生背熟 1² 到 15² 的平方數，看到就能認出來。' },
+  { title: '拆開求解', action: '拆開求解', say: `${mi('(x + 3)(x - 3) = 0')}，所以 ${mi('x = -3')} 或 ${mi('x = 3')}。`, tip: '也可以用直接開平方法：x² = 9，x = ±3，答案一樣。' },
+  { title: '和的平方公式', action: '下一個公式', say: `${mi('x^2 + 6x + 9')}：頭是 x²、尾是 3²，中間 6x 剛好是 2 · x · 3，是完全平方式！`, tip: '這和配方法的大正方形是同一件事：x² + 6x + 9 = (x + 3)²。' },
+  { title: '重根', action: '求解', say: `${mi('(x + 3)^2 = 0')}，只有 ${mi('x + 3 = 0')}，所以 ${mi('x = -3')}，兩個解一樣，叫做<b>重根</b>。`, tip: '連結到公式解的判別式：D = 36 − 36 = 0 時就是重根。' }
+], showBoard);
+
+/* practice */
+const FP = { p: 2, q: 3 };
+function fpNew() {
+  const pick = () => { let v = 0; while (!v) v = Math.floor(Math.random() * 13) - 6; return v; };
+  let p, q; do { p = pick(); q = pick(); } while (p === FP.p && q === FP.q);
+  FP.p = p; FP.q = q;
+  const B = p + q, C = p * q;
+  $('#fp-q').innerHTML = M(polyTxt(1, B, C) + ' = 0');
+  const pairs = []; const a = Math.abs(C);
+  for (let m = 1; m * m <= a; m++) if (a % m === 0) { const n = a / m; if (C > 0) { pairs.push([m, n], [-m, -n]); } else { pairs.push([m, -n], [-m, n]); } }
+  const seen = new Set(); const list = pairs.filter(([m, n]) => { const k = [m, n].sort((x, y) => x - y).join(); if (seen.has(k)) return false; seen.add(k); return true; });
+  $('#fp-opts').innerHTML = list.map(([m, n]) => `<button class="chip" data-m="${m}" data-n="${n}">${pn(m).replace(/-/g, '−')} × ${pn(n).replace(/-/g, '−')}</button>`).join('');
+  $('#fp-fb').innerHTML = '點一個拆法看看！';
+}
+$('#fp-opts').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const m = +b.dataset.m, n = +b.dataset.n, B = FP.p + FP.q;
+  const term = v => v === 0 ? '0' : (v === 1 ? 'x' : v === -1 ? '-x' : v + 'x');
+  if (m + n === B) {
+    b.classList.add('ok');
+    const f = v => v > 0 ? `(x + ${v})` : `(x - ${-v})`;
+    const r1 = -m, r2 = -n;
+    $('#fp-fb').innerHTML = `<b style="color:var(--green)">答對了！</b>交叉相乘：<span class="m">${M(`${n}x + ${m < 0 ? `(${m}x)` : m + 'x'}`)}</span> =<span class="m">${M(term(B))}</span>，和中間項相同。<br>所以 <span class="m">${M(f(m) + f(n) + ' = 0')}</span>，解為 <span class="m">${M('x = ' + r1)}</span>${r1 === r2 ? '（重根）' : ` 或 <span class="m">${M('x = ' + r2)}</span>`}`;
+  } else {
+    b.classList.add('bad');
+    $('#fp-fb').innerHTML = `<b style="color:var(--red)">再想想！</b>交叉相乘後中間項是 <span class="m">${M(term(m + n))}</span>，但題目是 <span class="m">${M(term(B))}</span>。`;
+  }
+});
+$('#fp-new').addEventListener('click', fpNew);
+
+/* =========================================================
+   公式解推導 + 判別式實驗室
+   ========================================================= */
+const A_ = M('a'), B_ = M('b'), C_ = M('c'), b2a = fr(B_, M('2a'));
+const fmLesson = boardLesson($('#fm-board'), [
+  { m: M('ax^2 + bx + c = 0'), note: '標準式（a ≠ 0）' },
+  { m: `${M('x^2 +')} ${fr(B_, A_)}${M('x +')} ${fr(C_, A_)} = 0`, note: '兩邊同除以 a，讓 x² 的係數變成 1' },
+  { m: `${M('x^2 +')} ${fr(B_, A_)}${M('x')} = −${fr(C_, A_)}`, note: '常數項移到右邊' },
+  { m: `${M('x^2 +')} ${fr(B_, A_)}${M('x')} <span class="hl-r">+ <span class="bp">(</span>${b2a}<span class="bp">)</span><sup>2</sup></span> = <span class="hl-r"><span class="bp">(</span>${b2a}<span class="bp">)</span><sup>2</sup></span> − ${fr(C_, A_)}`, note: '兩邊加上「一次項係數一半」的平方' },
+  { m: `<span class="bp">(</span>${M('x +')} ${b2a}<span class="bp">)</span><sup>2</sup> = ${fr(`<span class="hl-d">${M('b^2 - 4ac')}</span>`, M('4a^2'))}`, note: '左邊配成完全平方，右邊通分；紫色的是判別式 D' },
+  { m: `${M('x +')} ${b2a} = ± ${fr(rad(M('b^2 - 4ac')), M('2a'))}`, note: '兩邊開平方（D ≥ 0 才可以）' },
+  { m: `<span class="final">${M('x =')} ${fr(`−${B_} ± ${rad(M('b^2 - 4ac'))}`, M('2a'))}</span>`, note: '移項合併：公式解完成！' }
+], [
+  { title: '標準式', action: '開始', dur: 5200, say: `任何一元二次方程式都能整理成 ${mi('ax^2 + bx + c = 0')}。${mi('a')} 不能是 0，不然就沒有 ${mi('x^2')} 了！`, tip: '先複習配方法例題 x² + 6x = 7 的步驟，等一下用字母重做一次。' },
+  { title: '同除以 a', action: '同除以 a', dur: 5200, say: `配方需要 ${mi('x^2')} 前面是 1，所以兩邊同除以 ${mi('a')}。`, tip: '對照拼圖：藍色正方形必須是 x × x，所以係數要先變成 1。' },
+  { title: '常數移項', action: '移項', dur: 5200, say: `把常數 ${fr(C_, A_)} 移到右邊，左邊只留下「藍色正方形」和「黃色長方形」。`, tip: '' },
+  { title: '配方：補缺角', action: '配方', dur: 6400, say: `跟拼圖一樣！一次項係數 ${fr(B_, A_)} 的一半是 ${b2a}，補上它的平方，<b>左右都要加</b>。`, tip: '這一步就是配方法動畫的「補齊缺角」，缺角邊長 = b/2a。' },
+  { title: '完全平方＋通分', action: '整理', dur: 6400, say: `左邊變成完全平方，右邊通分後分子出現 ${mi('b^2 - 4ac')}，它叫做<b>判別式 D</b>，下面的實驗室會用到！`, tip: '通分：b²/4a² − c/a = b²/4a² − 4ac/4a² = (b² − 4ac)/4a²。' },
+  { title: '開平方', action: '開平方', dur: 6000, say: `兩邊開平方，記得加 <b>±</b>。注意：${mi('b^2 - 4ac')} 必須 ≥ 0 才能開根號喔。`, tip: '√(4a²) = 2|a|，因為前面已經有 ±，寫成 2a 不影響結果。' },
+  { title: '公式完成', action: '完成公式', dur: 7000, say: `把 ${b2a} 移到右邊合併，<b>公式解</b>誕生！以後只要代入 ${mi('a')}、${mi('b')}、${mi('c')} 就能算出答案。`, tip: '提醒代入時要連同正負號，例如 b = −5 時 −b = 5。' }
+]);
+
+const FX = { a: 1, b: -5, c: 6 };
+const gx = x => 20 + (x + 8) * 20, gy = y => 120 - y * 10;
+function fxGrid() {
+  let g = '';
+  for (let x = -8; x <= 8; x++) g += `<line class="g-grid" x1="${gx(x)}" y1="10" x2="${gx(x)}" y2="230"/>`;
+  for (let y = -11; y <= 11; y++) g += `<line class="g-grid" x1="20" y1="${gy(y)}" x2="340" y2="${gy(y)}"/>`;
+  g += `<line class="g-axis" x1="20" y1="120" x2="340" y2="120"/><line class="g-axis" x1="180" y1="10" x2="180" y2="230"/>`;
+  for (let x = -8; x <= 8; x += 2) if (x) g += `<text class="g-tick" x="${gx(x)}" y="134">${x < 0 ? '−' + (-x) : x}</text>`;
+  g += `<text class="g-cap" x="326" y="112" text-anchor="end">x 軸</text>`;
+  $('#fx-grid').innerHTML = g;
+}
+function fracStr(num, den) {
+  if (den < 0) { num = -num; den = -den; } const g = gcd(num, den); num /= g; den /= g;
+  if (den === 1) return M('' + num);
+  return (num < 0 ? '−' : '') + fr('' + Math.abs(num), '' + den);
+}
+function fxUpdate() {
+  const { a, b, c } = FX, D = b * b - 4 * a * c;
+  ['a', 'b', 'c'].forEach(k => { $('#fx-' + k + 'v').textContent = FX[k] < 0 ? '−' + (-FX[k]) : FX[k]; });
+  $('#fx-eq').innerHTML = `<span class="m" style="font-size:18px;color:var(--ink)">${M(polyTxt(a, b, c) + ' = 0')}</span>`;
+  const badge = $('#fx-badge');
+  badge.className = 'badge ' + (D > 0 ? 'two' : D === 0 ? 'one' : 'none');
+  badge.textContent = D > 0 ? 'D > 0：兩個相異實根（曲線穿過 x 軸 2 次）' : D === 0 ? 'D = 0：重根（曲線剛好碰到 x 軸 1 次）' : 'D < 0：無實數解（曲線碰不到 x 軸）';
+  $('#fx-mk').style.left = (50 + 46 * Math.tanh(D / 30)) + '%';
+  let rows = `<div class="row"><span class="lbl">代入</span>${M(`a = ${a}, b = ${b}, c = ${c}`)}</div>`;
+  rows += `<div class="row"><span class="lbl">判別式</span>${M('D = b^2 - 4ac')} = ${M(pn(b))}<sup>2</sup> − 4 · ${M(pn(a))} · ${M(pn(c))} = <b>${M('' + D)}</b></div>`;
+  if (D < 0) rows += `<div class="row"><span class="lbl">結果</span>根號裡是負數，<b style="color:var(--red);font-family:var(--f-body)">無實數解</b></div>`;
+  else {
+    rows += `<div class="row"><span class="lbl">公式</span>${M('x =')} ${fr(`${M(-b + '')} ± ${rad(M('' + D))}`, M('' + 2 * a))}</div>`;
+    let res;
+    if (isSq(D)) { const s = Math.sqrt(D); res = D === 0 ? `${M('x =')} ${fracStr(-b, 2 * a)}（重根）` : `${M('x =')} ${fracStr(-b + s, 2 * a)} <span style="font-family:var(--f-body)">或</span> ${M('x =')} ${fracStr(-b - s, 2 * a)}`; }
+    else {
+      const { o, r } = simp(D); let nb = -b, no = o, nd = 2 * a; const g = gcd(gcd(nb, no), nd); nb /= g; no /= g; nd /= g; if (nd < 0) { nb = -nb; nd = -nd; }
+      const sq = `${no === 1 ? '' : no}√${r}`, top = nb === 0 ? `±${sq}` : `${nb} ± ${sq}`;
+      const x1 = (-b + Math.sqrt(D)) / (2 * a), x2 = (-b - Math.sqrt(D)) / (2 * a);
+      res = `${M('x =')} ${nd === 1 ? M(top) : fr(M(top), '' + nd)} <span class="hint-s" style="font-family:var(--f-body)">（約 ${x1.toFixed(2).replace('-', '−')} 和 ${x2.toFixed(2).replace('-', '−')}）</span>`;
+    }
+    rows += `<div class="row"><span class="lbl">答案</span>${res}</div>`;
+  }
+  $('#fx-calc').innerHTML = rows;
+  let d = '';
+  for (let k = 0; k <= 320; k++) { const x = -8 + k * 0.05, y = a * x * x + b * x + c; const Y = Math.max(-400, Math.min(640, gy(y))); d += (k ? 'L' : 'M') + gx(x).toFixed(1) + ' ' + Y.toFixed(1); }
+  $('#fx-curve').setAttribute('d', d);
+  let rs = '';
+  if (D >= 0) {
+    const s = Math.sqrt(D); const xs = D === 0 ? [-b / (2 * a)] : [(-b + s) / (2 * a), (-b - s) / (2 * a)];
+    xs.forEach((x, k) => { if (Math.abs(x) <= 8) { const lbl = Number.isInteger(x) ? '' + x : x.toFixed(2); rs += `<circle class="g-root" cx="${gx(x)}" cy="120" r="7"/><text class="g-rlbl" x="${gx(x)}" y="${k ? 150 : 104}">${'x = ' + lbl.replace('-', '−')}</text>`; } });
+  }
+  $('#fx-roots').innerHTML = rs;
+}
+
+/* =========================================================
+   wiring
+   ========================================================= */
+const P = {
+  factor: makePlayer($('#sec-factor'), fcCross),
+  sqrt: makePlayer($('#sec-sqrt'), sqLesson),
+  complete: makePlayer($('#sec-complete'), csLesson),
+  formula: makePlayer($('#sec-formula'), fmLesson)
+};
+fcInit(); fpNew(); csGeom(); csOut(); sqOut(); fxGrid(); fxUpdate();
+Object.values(P).forEach(p => p.go(0, 'jump'));
+
+const SUBS = { cross: fcCross, common: fcCommon, ident: fcIdent };
+const SUB_EX = { cross: M('x^2 - 5x + 6 = 0'), common: M('x^2 - 4x = 0'), ident: M('x^2 - 9 = 0') };
+$$('.subtab').forEach(b => b.addEventListener('click', () => {
+  $$('.subtab').forEach(x => x.setAttribute('aria-pressed', x === b));
+  fc('ex').innerHTML = SUB_EX[b.dataset.sub];
+  P.factor.setLesson(SUBS[b.dataset.sub]);
+}));
+
+/* sliders */
+$('#cs-b').addEventListener('input', e => { CS.b = +e.target.value; $('#cs-bv').textContent = CS.b; csGeom(); csTween(CS.b / 2); csAlgText(); csStrip(P.complete.i, 'jump', () => {}); csOut(); P.complete.ui(); });
+$('#cs-c').addEventListener('input', e => { CS.c = +e.target.value; $('#cs-cv').textContent = CS.c; csAlgText(); csStrip(P.complete.i, 'jump', () => {}); csOut(); P.complete.ui(); });
+const sqInput = () => { SQ.h = +$('#sq-h').value; SQ.n = +$('#sq-n').value; $('#sq-hv').textContent = SQ.h < 0 ? '−' + (-SQ.h) : SQ.h; $('#sq-nv').textContent = SQ.n < 0 ? '−' + (-SQ.n) : SQ.n; sqOut(); sqRender(P.sqrt.i, 'jump'); P.sqrt.ui(); };
+$('#sq-h').addEventListener('input', sqInput); $('#sq-n').addEventListener('input', sqInput);
+let lastA = 1;
+$('#fx-a').addEventListener('input', e => { let v = +e.target.value; if (v === 0) { v = lastA > 0 ? -1 : 1; e.target.value = v; } lastA = v; FX.a = v; fxUpdate(); });
+$('#fx-b').addEventListener('input', e => { FX.b = +e.target.value; fxUpdate(); });
+$('#fx-c').addEventListener('input', e => { FX.c = +e.target.value; fxUpdate(); });
+$$('[data-pre]').forEach(b => b.addEventListener('click', () => { const [a, bb, c] = b.dataset.pre.split(',').map(Number); Object.assign(FX, { a, b: bb, c }); lastA = a; $('#fx-a').value = a; $('#fx-b').value = bb; $('#fx-c').value = c; fxUpdate(); }));
+
+/* mode */
+function setMode(t) {
+  TEACHER = t; try { localStorage.setItem('qe-teacher', t ? '1' : '0'); } catch (e) {}
+  $$('.mode button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.mode === 'teacher') === t));
+  Object.values(P).forEach(p => p.ui());
+}
+$$('.mode button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode === 'teacher')));
+setMode(TEACHER);
+
+/* routing */
+const IDS = ['factor', 'sqrt', 'complete', 'formula'];
+let active = null;
+function show() {
+  const h = location.hash.slice(1); const id = IDS.includes(h) ? h : 'complete';
+  if (id === active) return;
+  Object.values(P).forEach(p => p.stop());
+  active = id;
+  IDS.forEach(k => { $('#sec-' + k).hidden = k !== id; $(`.tab[data-tab="${k}"]`).setAttribute('aria-selected', k === id); });
+}
+window.addEventListener('hashchange', () => { show(); const t = $('.tabs-wrap'); if (t.getBoundingClientRect().top <= 1) window.scrollTo({ top: t.offsetTop - 4, behavior: 'smooth' }); });
+show();
+
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea, select')) return;
+  const p = P[active]; if (!p) return;
+  if (e.key === 'ArrowRight') { p.stop(); p.go(p.i + 1, 'fwd'); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { p.stop(); p.go(p.i - 1, 'back'); e.preventDefault(); }
+  else if (e.key === ' ' && !e.target.closest('button, a')) { p.toggle(); e.preventDefault(); }
+});
+})();
+</script>
+
+</body></html>
